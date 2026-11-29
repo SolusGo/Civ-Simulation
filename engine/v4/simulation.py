@@ -23,7 +23,7 @@ def load(path):
 
 def validate(roster,cfg):
     if not 2<=len(roster)<=200:raise ValueError("supported roster size: 2-200")
-    for key in ("name","ability"):
+    for key in ("name",):
         if len({p[key] for p in roster})!=len(roster):raise ValueError("duplicate "+key)
     for p in roster:
         if p["ability"] not in CITY_RULES or p["preferred"] not in PATHS:raise ValueError("unknown controller or victory")
@@ -98,7 +98,12 @@ class Game:
         c.alive=False
         for q in list(c.cities):
             q.destroyed=True;q.owner=-1
-        c.cities.clear();c.army.clear();c.votes=0;c.alliances=0
+        c.cities.clear()
+        for u in list(c.army):
+            if u.return_turn>=0 and self.civs[u.home_owner].alive:
+                old=self.civs[u.home_owner];old.army.append(u);u.owner=old.id
+                u.city=(old.capital() or old.cities[0]).id;u.return_turn=-1;u.home_owner=-1
+        c.army.clear();c.votes=0;c.alliances=0
         for key in list(self.wars):
             if c.id in key:del self.wars[key]
         self.log("elimination",c.name+" is eliminated",[c.id])
@@ -217,6 +222,7 @@ class Game:
         self.total_votes=2*(len(live)+len(self.citystates))
     def evaluate(self):
         live=self.live();credits=self.credits()
+        if not live:return
         if len(live)==1:
             self.winner={"id":live[0].id,"name":live[0].name,"method":"Last survivor","turn":self.turn};return
         candidates=[]
