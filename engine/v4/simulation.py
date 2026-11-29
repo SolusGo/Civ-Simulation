@@ -1,0 +1,293 @@
+"""Run with python -m engine.v4.simulation. Strategic approximation only."""
+import argparse
+import csv
+import hashlib
+import json
+import math
+import random
+from pathlib import Path
+from collections import Counter
+from .models import City, Civ, Formation
+from .worldgen import world, distance
+from .abilities import (CITY_RULES,HEROES,RESTRICT_FOUND,RESTRICT_KEEP,
+    tick,combat_factor,on_capture,on_battle)
+from .economy import step
+from .victories import capital_target, vote_target, domination_eligible, progress
+
+ROOT=Path(__file__).resolve().parents[2]
+DEFAULT_ROSTER=ROOT/"config/roster87.json"
+DEFAULT_CONFIG=ROOT/"config/v4_balance.json"
+PATHS={"Science","Culture","Domination","Diplomacy"}
+def load(path):
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+def validate(roster,cfg):
+    if not 2<=len(roster)<=200:raise ValueError("supported roster size: 2-200")
+    for key in ("name","ability"):
+        if len({p[key] for p in roster})!=len(roster):raise ValueError("duplicate "+key)
+    for p in roster:
+        if p["ability"] not in CITY_RULES or p["preferred"] not in PATHS:raise ValueError("unknown controller or victory")
+        for k in ("military","science","culture","diplomacy","economy","expansion"):
+            if not isinstance(p[k],(int,float)) or not math.isfinite(p[k]) or not .1<=p[k]<=3:raise ValueError("bad trait "+k)
+    for k in ("snapshot_every","max_turn","war_interval","war_duration","diplomacy_vote_interval","map_area_per_civ","capital_reference","science_target","science_parts","domination_hold","culture_hold"):
+        if cfg[k]<=0:raise ValueError("invalid config "+k)
+    for k in ("capital_fraction","diplomacy_share","culture_influential","culture_popular"):
+        if not 0<cfg[k]<=1:raise ValueError("invalid fraction "+k)
+
+class Game:
+    def __init__(self,roster,cfg,seed,record=True):
+        validate(roster,cfg)
+        self.cfg=cfg;self.seed=seed;self.rng=random.Random(seed);self.turn=0
+        self.n=len(roster);self.record=record;self.events=[];self.snapshots=[]
+        self.side,starts,self.citystates=world(self.n,cfg,self.rng)
+        self.civs=[Civ(i,p,self.n,aim=p["preferred"]) for i,p in enumerate(roster)]
+        self.cities=[];self.next_unit=0;self.wars={};self.peace={};self.razed={};self.winner=None
+        self.influence=[[0.]*len(self.citystates) for c in self.civs]
+        self.cs_owners=[-1]*len(self.citystates)
+        self.matchups=Counter()
+        for c,(x,y,terrain,quality) in zip(self.civs,starts):
+            q=City(len(self.cities),c.id,c.id,x,y,terrain,quality,True)
+            self.cities.append(q);c.cities.append(q)
+            self.add_unit(c,q,"infantry",18*c.trait("military"),role="hero" if c.ability in HEROES else "")
+            self.add_unit(c,q,"ranged",13*c.trait("military"))
+            if c.ability=="t1":
+                for role in ("Zeus","Oner","Faker","Gumayusi","Keria"):
+                    self.add_unit(c,q,"infantry",13,role=role)
+        self.total_votes=2*(self.n+len(self.citystates))
+    def log(self,kind,message,ids=()):
+        if self.record:self.events.append(dict(turn=self.turn,kind=kind,text=message,ids=list(ids)))
+    def add_unit(self,c,q,kind,strength,role=""):
+        u=Formation(self.next_unit,c.id,q.id,kind,strength,role=role,tier=c.era if not role else 0)
+        self.next_unit+=1;c.army.append(u);return u
+    def live(self):return [c for c in self.civs if c.alive]
+    def enemies(self,i):return sorted(k[1] if k[0]==i else k[0] for k in self.wars if i in k)
+    def at_war(self,i):return any(i in k for k in self.wars)
+    def found(self,c,origin):
+        if c.ability in RESTRICT_FOUND or c.gold<45 or len(c.cities)>=7:return False
+        candidates=[]
+        for _ in range(30):
+            x=origin.x+self.rng.randint(-8,8);y=origin.y+self.rng.randint(-8,8)
+            if not 0<=x<self.side or not 0<=y<self.side:continue
+            gap=min(math.hypot(x-q.x,y-q.y) for q in self.cities)
+            if gap<3 or min(math.hypot(x-a,y-b) for a,b in self.citystates)<3:continue
+            candidates.append((gap,x,y))
+        if not candidates:return False
+        _,x,y=max(candidates)
+        q=City(len(self.cities),c.id,c.id,x,y,self.rng.choice(["plains","grass","hill","coast","marsh","desert","cold","jungle"]),self.rng.uniform(.88,1.12))
+        self.cities.append(q);c.cities.append(q);c.gold-=45
+        self.log("settlement",c.name+" founds a city",[c.id]);return True
+    def credits(self):
+        result=Counter(q.owner for q in self.cities if q.capital and not q.destroyed and q.owner>=0)
+        for founder,owner in self.razed.items():
+            if self.civs[owner].alive:result[owner]+=1
+        return result
+    def capture(self,a,b,q):
+        b.cities.remove(q)
+        if a.ability in RESTRICT_KEEP:
+            q.destroyed=True;q.owner=-1
+            if q.capital:self.razed.setdefault(q.founder,a.id)
+        else:
+            q.owner=a.id;q.occupation=20;q.fort=60;q.population=max(1,q.population-1);q.queue=""
+            a.cities.append(q)
+        on_capture(self,a,q)
+        self.log("capture",a.name+(" razes " if q.destroyed else " captures ")+b.name+(" founding capital" if q.capital else " city"),[a.id,b.id])
+        self.matchups[(a.id,b.id)]+=1
+        if not b.cities:self.eliminate(b)
+    def eliminate(self,c):
+        if not c.alive:return
+        c.alive=False
+        for q in list(c.cities):
+            q.destroyed=True;q.owner=-1
+        c.cities.clear();c.army.clear();c.votes=0;c.alliances=0
+        for key in list(self.wars):
+            if c.id in key:del self.wars[key]
+        self.log("elimination",c.name+" is eliminated",[c.id])
+    def recover(self,c):
+        for u in list(c.army):
+            if u.return_turn>=0 and self.turn>=u.return_turn:
+                old=self.civs[u.home_owner]
+                if old.alive:
+                    c.army.remove(u);old.army.append(u);u.owner=old.id;u.city=(old.capital() or old.cities[0]).id
+                u.return_turn=-1;u.home_owner=-1
+        for u in c.army:
+            if not any(q.id==u.city for q in c.cities):u.city=c.cities[0].id
+            u.supply=min(1.,u.supply+.035);u.hp=min(100.,u.hp+(1.7 if not self.at_war(c.id) else .45))
+            if not u.role and u.tier<c.era and c.gold>=12:
+                c.gold-=12;u.tier+=1
+        upkeep=.025*len(c.army)*(1+c.era*.12)
+        if c.gold<upkeep:
+            for u in c.army:u.supply=max(.55,u.supply-.04)
+        c.gold=max(0,c.gold-upkeep)
+        c.fatigue=max(0,c.fatigue-.003)
+    def fronts(self,a,b):
+        return min(((distance(x,y),x.id,y.id,x,y) for x in a.cities for y in b.cities),key=lambda p:p[:3])
+    def declare(self):
+        if self.turn<self.cfg["war_start"] or self.turn%self.cfg["war_interval"]:return
+        live=self.live()
+        for a in live:
+            if len(self.enemies(a.id))>=2 or a.fatigue>.7 or len(a.army)<2:continue
+            candidates=[]
+            for b in live:
+                if a.id==b.id:continue
+                key=tuple(sorted((a.id,b.id)))
+                if key in self.wars or self.turn<self.peace.get(key,0):continue
+                dist,_,_,_,_=self.fronts(a,b)
+                if dist>max(16,self.side*.30):continue
+                ratio=a.power()/max(1,b.power())
+                danger=max(0,b.threat-.7)
+                desire=ratio/(1+dist/18)+danger*2.5
+                if (a.aim=="Domination" and ratio>1.05) or (danger>.12 and ratio>.70):
+                    candidates.append((desire,b.id,b))
+            if not candidates:continue
+            _,_,b=max(candidates,key=lambda x:(x[0],-x[1]))
+            if self.rng.random()>(.42 if a.aim=="Domination" else .20):continue
+            key=tuple(sorted((a.id,b.id)))
+            self.wars[key]={"attacker":a.id,"defender":b.id,"start":self.turn,"siege":0.,"target":-1}
+            self.log("war",a.name+" declares war on "+b.name,[a.id,b.id])
+    def peace_out(self,key):
+        self.wars.pop(key,None);self.peace[key]=self.turn+self.cfg["war_cooldown"]
+        self.log("peace",self.civs[key[0]].name+" and "+self.civs[key[1]].name+" make peace",key)
+    def damage(self,c,units,amount):
+        lost=0;hero_lost=False
+        for u in units:
+            u.hp-=amount*self.rng.uniform(.75,1.25)
+            u.xp+=1.5;u.supply=max(.45,u.supply-.055)
+            if u.hp<=0:
+                c.army.remove(u);lost+=1;hero_lost|=u.role=="hero"
+        if hero_lost:self.eliminate(c)
+        return lost
+    def fight(self):
+        if self.turn%5:return
+        for key,w in list(self.wars.items()):
+            if key not in self.wars:continue
+            a,b=self.civs[w["attacker"]],self.civs[w["defender"]]
+            if not a.alive or not b.alive:continue
+            if self.turn-w["start"]>=self.cfg["war_duration"] or a.fatigue>.9:
+                self.peace_out(key);continue
+            dist,_,_,origin,target=self.fronts(a,b)
+            if w["target"]!=target.id:w["siege"]=0.;w["target"]=target.id
+            attackers=sorted((u for u in a.army if self.turn>=u.immobilized_until),key=lambda u:(-u.power(),u.id))[:8]
+            defenders=sorted(b.army,key=lambda u:(u.city!=target.id,-u.power(),u.id))[:8]
+            if not attackers:self.peace_out(key);continue
+            for u in attackers:u.city=origin.id
+            for u in defenders:u.city=target.id
+            ap=sum(u.power() for u in attackers)*combat_factor(self,a,True)/(1+dist/35)
+            dp=(sum(u.power() for u in defenders)+target.population*2+(10 if "walls" in target.buildings else 0))*combat_factor(self,b,False)
+            ratio=ap/max(1,dp)
+            al=self.damage(a,attackers,min(22,6/max(.25,ratio)))
+            if not a.alive:continue
+            dl=self.damage(b,defenders,min(22,6*ratio))
+            on_battle(self,a,b,dl);on_battle(self,b,a,al)
+            if not b.alive:continue
+            a.fatigue+=.017;b.fatigue+=.012
+            if ratio>1.05:w["siege"]+=min(23,8*(ratio-1)+4)
+            else:w["siege"]=max(0,w["siege"]-5)
+            if w["siege"]>=target.fort:
+                self.capture(a,b,target);w["siege"]=0.
+    def diplomacy(self):
+        if self.turn%5:return
+        live=self.live()
+        for c in self.civs:
+            self.influence[c.id]=[v*.985 if c.alive else 0. for v in self.influence[c.id]]
+        for c in live:
+            if c.gold<10:continue
+            budget=min(c.gold*.06,10*c.trait("diplomacy") if c.aim=="Diplomacy" else 2)
+            # Concentrate spending on reachable, contestable states.
+            home=c.capital() or c.cities[0]
+            def merit(j):
+                rival=max((self.influence[o.id][j] for o in live if o.id!=c.id),default=0)
+                dist=math.hypot(home.x-self.citystates[j][0],home.y-self.citystates[j][1])
+                return (rival-self.influence[c.id][j]+5)**2+dist*.8
+            j=min(range(len(self.citystates)),key=merit)
+            c.gold-=budget;self.influence[c.id][j]+=budget*c.trait("diplomacy")
+        self.cs_owners=[]
+        for j in range(len(self.citystates)):
+            leader=max(live,key=lambda c:(self.influence[c.id][j],-c.id))
+            self.cs_owners.append(leader.id if self.influence[leader.id][j]>=12 else -1)
+        counts=Counter(self.cs_owners)
+        for c in live:c.alliances=counts[c.id];c.votes=2+2*c.alliances
+        # Every major's 2 delegates may endorse exactly one candidate.
+        for c in live:
+            if c.aim=="Diplomacy":continue
+            options=[o for o in live if o.aim=="Diplomacy" and o.id!=c.id and o.id not in self.enemies(c.id)]
+            if not options:continue
+            o=max(options,key=lambda o:(o.trait("diplomacy")*(o.alliances+1)/(1+o.threat),-o.id))
+            if o.alliances>=2 and o.threat<.85 and c.threat<.7:
+                c.votes-=2;o.votes+=2
+        self.total_votes=2*(len(live)+len(self.citystates))
+    def evaluate(self):
+        live=self.live();credits=self.credits()
+        if len(live)==1:
+            self.winner={"id":live[0].id,"name":live[0].name,"method":"Last survivor","turn":self.turn};return
+        candidates=[]
+        for c in live:
+            others=[o for o in live if o.id!=c.id]
+            p=progress(c,others,credits,c.capital() is not None,self.total_votes,self.cfg)
+            c.threat=max(p.values())
+            c.score=round(c.research*2+c.culture*.3+sum(q.population*3+len(q.buildings)*2 for q in c.cities)+c.power()*.15+c.gold*.03+credits[c.id]*25,2)
+            # Periodic adaptive strategic planning, not foreknowledge.
+            if self.turn>300 and self.turn%100==0:
+                best=max(p,key=lambda k:p[k]+(.12 if k==c.profile["preferred"] else 0))
+                if p[best]>p[c.aim]+.22:c.aim=best;self.log("pivot",c.name+" pivots to "+best,[c.id])
+            culture=self.turn>=self.cfg["culture_min_turn"] and p["Culture"]>=1
+            domination=domination_eligible(c,others,credits,c.capital() is not None,self.n,self.cfg)
+            for method,ok in (("Culture",culture),("Domination",domination)):
+                c.holds[method]=c.holds.get(method,0)+1 if ok else 0
+            if c.holds["Culture"]>=self.cfg["culture_hold"]:candidates.append((c,"Culture"))
+            if c.holds["Domination"]>=self.cfg["domination_hold"]:candidates.append((c,"Domination"))
+            if c.research>=self.cfg["science_target"] and c.parts>=self.cfg["science_parts"]:candidates.append((c,"Science"))
+            if self.turn>=self.cfg["diplomacy_vote_start"] and (self.turn-self.cfg["diplomacy_vote_start"])%self.cfg["diplomacy_vote_interval"]==0:
+                if c.votes>=vote_target(self.total_votes,self.cfg) and c.alliances>=2:candidates.append((c,"Diplomacy"))
+        if candidates:
+            c,method=max(candidates,key=lambda x:(x[0].score,-x[0].id,x[1]))
+            self.winner={"id":c.id,"name":c.name,"method":method,"turn":self.turn,"qualified":[[a.id,b] for a,b in candidates]}
+    def frame(self):
+        credits=self.credits()
+        return {"turn":self.turn,"cities":[[q.id,q.owner,q.x,q.y,q.population,q.capital,q.destroyed] for q in self.cities],
+            "standings":[{"id":c.id,"name":c.name,"collection":c.profile["collection"],"alive":c.alive,"score":c.score if c.alive else 0,
+            "cities":len(c.cities),"capitals":credits[c.id],"science":round(c.research,3),"parts":c.parts,"culture":round(c.culture,2),
+            "tourism":round(c.tourism,2),"gold":round(c.gold,2),"power":round(c.power(),2),"votes":c.votes,"aim":c.aim,"threat":round(c.threat,3)} for c in self.civs],
+            "wars":[list(k) for k in self.wars],"city_state_owners":self.cs_owners[:]}
+    def run(self):
+        for t in range(self.cfg["max_turn"]+1):
+            self.turn=t
+            if t:
+                order=self.live();self.rng.shuffle(order)
+                for c in order:
+                    if not c.alive:continue
+                    self.recover(c);tick(self,c)
+                    for q in list(c.cities):step(self,c,q)
+                self.diplomacy();self.declare();self.fight()
+            self.evaluate()
+            if self.winner:self.log("victory",self.winner["name"]+" wins "+self.winner["method"],[self.winner["id"]])
+            if self.record and (t%self.cfg["snapshot_every"]==0 or self.winner or t==self.cfg["max_turn"]):self.snapshots.append(self.frame())
+            if self.winner:break
+        self.check()
+        return {"model":"4.0-alpha","seed":self.seed,"settings":self.cfg,"roster":[c.profile for c in self.civs],
+            "world":{"side":self.side,"city_states":self.citystates},"winner":self.winner,"endturn":self.turn,
+            "final":self.frame(),"snapshots":self.snapshots,"events":self.events,"ability_state":[c.state for c in self.civs],
+            "matchups":[[a,b,n] for (a,b),n in sorted(self.matchups.items())]}
+    def check(self):
+        ids=[u.id for c in self.civs for u in c.army]
+        assert len(ids)==len(set(ids))
+        for c in self.civs:
+            assert all(u.owner==c.id and u.hp>0 for u in c.army)
+            assert all(q.owner==c.id and not q.destroyed for q in c.cities)
+            assert c.gold>=0 and math.isfinite(c.research)
+            if c.ability in RESTRICT_KEEP:assert len(c.cities)<=1
+        assert sum(self.credits().values())<=self.n
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--roster",type=Path,default=DEFAULT_ROSTER);p.add_argument("--config",type=Path,default=DEFAULT_CONFIG)
+    p.add_argument("--seed",type=int,default=20261130087);p.add_argument("--max-turn",type=int);p.add_argument("--out",type=Path,default=ROOT/"output"/"v4")
+    a=p.parse_args();cfg=load(a.config)
+    if a.max_turn is not None:cfg["max_turn"]=a.max_turn
+    result=Game(load(a.roster),cfg,a.seed).run()
+    result["provenance"]={"roster_sha256":hashlib.sha256(a.roster.read_bytes()).hexdigest(),"config_sha256":hashlib.sha256(a.config.read_bytes()).hexdigest()}
+    a.out.mkdir(parents=True,exist_ok=True)
+    (a.out/"campaign.json").write_text(json.dumps(result,ensure_ascii=False),encoding="utf-8")
+    rows=sorted(result["final"]["standings"],key=lambda c:(-c["score"],c["id"]))
+    with (a.out/"standings.csv").open("w",encoding="utf-8",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+    print(json.dumps({"winner":result["winner"],"endturn":result["endturn"],"alive":sum(c["alive"] for c in rows)}))
+if __name__=="__main__":main()
