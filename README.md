@@ -1,3 +1,15 @@
+## New: Balanced Mega-Simulation v4 alpha
+
+The independent v4 engine supports the current 87-civ roster, scalable victory conditions, city-local economics, formation combat, conditional and stateful ability proxies, replay, Monte Carlo and source discovery. See [v4 instructions and limitations](docs/V4_UPGRADE.md).
+
+```sh
+python -m unittest discover -s tests -p 'test_v4.py' -v
+python -m engine.v4.simulation --seed 20261130087
+python replay/build_v4_replay.py
+```
+
+The v2/v3 engines and historical archives below are preserved. v4 is a strategic approximation and requires calibration and full mechanical-parity work.
+
 ## New in v3: stronger strategy model
 
 The original **v2 engine and War of 56 archive are preserved**. Version 3 adds externally configurable civilization profiles, more realistic siege defense and fatigue, and explicit (still approximate) mechanics for T1, Triumphal Imperium, Lantern Fleet, First Drafts and Boundless City.
