@@ -16,7 +16,7 @@ Output: output/v4/campaign.json, standings.csv, replay.html, monte_carlo.json, s
 
 ## Design
 
-- Roster-driven initialization, seeded schematic terrain and spacing, configurable city-state ratio and world area. Supports 2–200 entries when corresponding unique controllers are registered. 87 are supplied.
+- Roster-driven initialization, seeded schematic terrain and spacing, configurable city-state ratio and world area. Supports 2–200 named entries when corresponding controllers are registered. Distinct variants may share a controller explicitly. 87 are supplied.
 - Capital target: ceil(0.65 * min(N, sqrt(22*N))) with a minimum of two and maximum N. For 87 civs: 29 original capital credits, rather than 61. Hold 20 turns, own original capital, effective army lead and 15% credit lead. Unique razed-capital credit is exclusive and expires if its razer is eliminated.
 - City-local population, food, production, buildings, specialists, happiness, occupation and terrain. Research cost rises 5% per additional city; spaceship parts use city production queues. Culture requires broad influence, with a continuous hold. Diplomacy requires a configurable share of real modeled delegate supply; every major delegates its own votes only once. No forced time victory.
 - Formations persist with health, XP, equipment, location, supply, cooldown and identity. Combat uses limited front detachments, distance penalties, siege progress, fatigue and peace. War targeting considers geography, power and victory threats. Strategic pilots select city builds by aim and can pivot.
