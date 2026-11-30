@@ -205,7 +205,7 @@ def tick(game,c):
         chosen=sorted(candidates,key=lambda p:(p[1].hp,p[1].id))[:capacity]
         duration,cooldown,_=possession_terms(k,c.era,len(chosen),mastery)
         for other,u in chosen:
-            other.army.remove(u);c.army.append(u);u.home_owner=other.id;u.owner=c.id
+            other.army.remove(u);c.army.append(u);u.home_owner=other.id;u.owner=c.id;u.state.pop("potion_until",None)
             u.return_turn=t+duration;u.city=(c.capital() or c.cities[0]).id
             mark(c,"possessions");game.log("ability",c.name+" possesses an enemy formation",[c.id,other.id])
         s["possess_until"]=t+cooldown
