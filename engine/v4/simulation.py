@@ -12,6 +12,7 @@ from .worldgen import world, distance
 from .abilities import (CITY_RULES,HEROES,RESTRICT_FOUND,RESTRICT_KEEP,
     tick,combat_factor,on_capture,on_battle)
 from .economy import step
+from .fidelity import formation_power
 from .victories import capital_target, vote_target, domination_eligible, progress, cultural_eligible, projected_eta
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -181,8 +182,10 @@ class Game:
             committed.update(u.id for u in attackers+defenders)
             for u in attackers:u.city=origin.id
             for u in defenders:u.city=target.id
-            ap=sum(u.power() for u in attackers)*combat_factor(self,a,True)/(1+dist/50)
-            dp=(sum(u.power() for u in defenders)+target.population*2+(10 if "walls" in target.buildings else 0))*combat_factor(self,b,False)
+            ap=sum(formation_power(a,u,True,target,defenders,attackers) for u in attackers)*combat_factor(self,a,True)/(1+dist/50)
+            dp=(sum(formation_power(b,u,False,target,attackers,defenders) for u in defenders)+target.population*2+(10 if "walls" in target.buildings else 0))*combat_factor(self,b,False)
+            if any(u.role=="Faker" for u in attackers):dp*=.9
+            if any(u.role=="Faker" for u in defenders):ap*=.9
             ratio=ap/max(1,dp)
             al=self.damage(a,attackers,min(22,6/max(.25,ratio)))
             if not a.alive:continue
@@ -271,8 +274,10 @@ class Game:
                 order=self.live();self.rng.shuffle(order)
                 for c in order:
                     if not c.alive:continue
+                    before=c.gold
                     self.recover(c);tick(self,c)
                     for q in list(c.cities):step(self,c,q)
+                    c.state["last_gpt"]=c.gold-before
                 self.diplomacy();self.declare();self.fight()
             self.evaluate()
             if self.winner:self.log("victory",self.winner["name"]+" wins "+self.winner["method"],[self.winner["id"]])
