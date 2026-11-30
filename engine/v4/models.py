@@ -39,6 +39,7 @@ class Formation:
     home_owner: int = -1
     return_turn: int = -1
     promotions: set = field(default_factory=set)
+    state: dict = field(default_factory=dict)
 
     def power(self):
         return self.strength * self.hp/100 * self.supply * (1 + min(.45, self.xp/220)) * (1+.15*self.tier)
