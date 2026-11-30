@@ -249,7 +249,7 @@ class Game:
         # Every major's 2 delegates may endorse exactly one candidate.
         for c in live:
             if c.aim=="Diplomacy":continue
-            options=[o for o in live if o.aim=="Diplomacy" and o.id!=c.id and o.id not in self.enemies(c.id)]
+            options=[o for o in live if o.aim=="Diplomacy" and o.id!=c.id and o.id not in self.enemies(c.id) and not (o.ability=="phone" and c.id in o.state.get("phones",[]))]
             if not options:continue
             o=max(options,key=lambda o:(o.trait("diplomacy")*(o.alliances+1)/(1+o.threat),-o.id))
             if o.alliances>=2 and o.id not in self.enemies(c.id) and o.threat<.97:
