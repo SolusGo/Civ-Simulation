@@ -1,3 +1,7 @@
+## New: v4.5 — ability contracts wave IV
+
+[Current fidelity dashboard](docs/V45_FIDELITY.md): 77 partial source-derived UAs, 10 proxy-only. Adds reconstruction, Beta, Joy, Ambition, Memories, sanctuary resources and political state. Native parity remains incomplete.
+
 ## New: v4.4 — ability contracts wave III
 
 [Current fidelity dashboard](docs/V44_FIDELITY.md): 65 partial source-derived UAs, 22 proxy-only. Adds persistent fleet refits, partner training, Viltrum Scourge, Token resource economy, White Room elites and further contracts. Full CP151 parity and balance remain unverified.
