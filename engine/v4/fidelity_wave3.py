@@ -44,7 +44,6 @@ def init_unit(c,u):
     if c.ability=="azul":
         if u.kind not in HULLS:u.kind="fighter"
         refit(c,u)
-    if c.ability=="boulder" and u.kind=="infantry" and c.era==0:u.promotions.add("gym_hopper_proxy")
 
 def refit(c,u):
     a,b,_=hull_stats(u.kind,c.era)
@@ -139,6 +138,12 @@ def token_tick(game,c):
     elif t%6==0 and c.aim=="Science" and token_spend(game,c,"research",750):
         # 14 model progress units per era, not a native technology cost.
         c.research+=.05*14;s["research_queries"]=s.get("research_queries",0)+1
+    if game.at_war(c.id):
+        slots=1 if c.era<5 else 2 if c.era<7 else 3
+        active=int(t<s.get("gold_until",0))+sum(t<u.state.get("inference_until",0) for u in c.army)
+        eligible=[u for u in c.army if "inference_agent" in u.promotions and t>=u.state.get("inference_until",0)]
+        if active<slots and eligible and token_spend(game,c,"agent",250):
+            u=max(eligible,key=lambda u:(u.power(),-u.id));u.state["inference"]="offense" if c.aim=="Domination" else "defense";u.state["inference_until"]=t+9
 
 def city(game,c,q,y):
     k=c.ability;b=q.buildings;s=c.state
@@ -223,7 +228,7 @@ def on_build(game,c,q,b):
     if c.ability=="viltrum" and b=="academy" and not q.state.get("academy_pop_paid"):
         q.state["academy_pop_paid"]=True;q.population+=1
 
-def on_capture(game,c,q):
+def on_capture(game,c,q,former_owner):
     s=c.state;t=game.turn
     if c.ability=="viltrum":
         seen=s.setdefault("conquests",[])
@@ -240,7 +245,7 @@ def on_capture(game,c,q):
             for u in c.army:
                 if "partner" in u.promotions:u.hp=100;u.state["ribbons"]=min(5,u.state.get("ribbons",0)+1)
     for o in game.civs:
-        if o.alive and o.ability=="white" and o.id not in (c.id,q.state.get("former_owner",-1)):
+        if o.alive and o.ability=="white" and o.id not in (c.id,former_owner):
             o.state["foreign_city_losses"]=o.state.get("foreign_city_losses",0)+1
 
 def unit_factor(game,c,u,attack,target,opponents):
@@ -260,6 +265,8 @@ def unit_factor(game,c,u,attack,target,opponents):
         if u.kind=="kiyotaka":f*=1+u.state.get("adaptation",0)*.01 # coefficient is a strategic proxy
         if u.kind=="operative" and (not attack or any(o.hp<100 for o in opponents)):f*=1.15
         if attack:f*=1+.005*s.get("foreign_city_losses",0)
+    if k=="token" and t<u.state.get("inference_until",0):
+        if (attack and u.state.get("inference")=="offense") or (not attack and u.state.get("inference")=="defense"):f*=1.2
     if k=="substitute":
         f*=1+.15*int(s.get("student")=="combat" and t<s.get("student_until",0))+.2*int(t<s.get("detention_until",0))
     if k=="lantern" and not attack and u.kind=="naval":f*=1.15
@@ -289,6 +296,7 @@ def after_battle(game,c,units,opponents,dead,attack):
 
 def on_train(c,q,u):
     if not u:return
+    if c.ability=="token" and c.era>=4 and u.kind=="infantry":u.promotions.add("inference_agent")
     if c.ability=="boulder" and "barracks" in q.buildings:u.xp+=15;u.promotions.add("route_reading")
     if c.ability=="viltrum" and "academy" in q.buildings:u.xp+=15;u.promotions.add("conditioning")
     if c.ability=="indigo" and "plateau" in q.buildings:u.promotions.add("morale")
