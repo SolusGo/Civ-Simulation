@@ -1,5 +1,6 @@
 """Wave V: final ten first-pass contracts. Strategic proxies, not native CP151."""
 import hashlib
+from collections import deque
 import math
 from .fidelity_wave4 import grant
 
@@ -127,6 +128,7 @@ def atlas_tick(game,c):
     q=c.capital()
     if not q:return
     # Dedicated abstract Pathfinder walks adjacent land; not a combat teleport.
+    if s.get("atlas_exhausted") and s.get("atlas_pending",0)<10:return
     pos=s.setdefault("pathfinder",[q.x,q.y])
     seen=set(tuple(x) for x in s.get("atlas_seen",[]))
     x,y=pos
@@ -134,8 +136,20 @@ def atlas_tick(game,c):
         return {(xx,yy) for yy in range(max(0,y-2),min(game.side,y+3)) for xx in range(max(0,x-2),min(game.side,x+3)) if game.terrain[yy][xx]!="water" and (xx-x)**2+(yy-y)**2<=4}
     if not seen:seen=visible(x,y) # starting reveal not eligible for rewards
     steps=[(xx,yy) for xx,yy in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)) if 0<=xx<game.side and 0<=yy<game.side and game.terrain[yy][xx]!="water"]
-    if steps:
-        nx,ny=max(steps,key=lambda p:(len(visible(*p)-seen),-abs(p[0]-q.x)-abs(p[1]-q.y),-p[0],-p[1]))
+    if steps and not s.get("atlas_exhausted"):
+        # Traverse explored land towards nearest reachable frontier if locally exhausted.
+        nx,ny=max(steps,key=lambda p:(len(visible(*p)-seen),-p[0],-p[1]))
+        if not visible(nx,ny)-seen:
+            queue=deque((p,p) for p in steps);visited={(x,y),*steps}
+            while queue:
+                (xx,yy),first=queue.popleft()
+                if visible(xx,yy)-seen:nx,ny=first;break
+                for a,b in ((xx-1,yy),(xx+1,yy),(xx,yy-1),(xx,yy+1)):
+                    if (a,b) not in visited and 0<=a<game.side and 0<=b<game.side and game.terrain[b][a]!="water":
+                        visited.add((a,b));queue.append(((a,b),first))
+            else:
+                nx,ny=x,y
+                s["atlas_exhausted"]=True
         new=visible(nx,ny)-seen;seen|=new;s["pathfinder"]=[nx,ny];add(s,"atlas_pending",len(new))
     s["atlas_seen"]=sorted([list(p) for p in seen]);s["revealed"]=len(seen)
     if s.get("atlas_era")!=c.era:s["atlas_era"]=c.era;s["atlas_rewards_era"]=0
@@ -156,6 +170,19 @@ def tile_inventory(game,c,q):
             kind="plantation" if terrain in ("grass","jungle","plains") and h<23 else "precious" if terrain=="hill" and h<15 else "mine" if terrain=="hill" and h<55 else None
             if kind:candidates.append((d,x,y,kind))
     return sorted(candidates)
+def inland_water(game):
+    if hasattr(game,"_inland_water"):return game._inland_water
+    water={(x,y) for y,row in enumerate(game.terrain) for x,t in enumerate(row) if t=="water"}
+    inland=set();remaining=set(water)
+    while remaining:
+        root=remaining.pop();component={root};queue=deque([root]);edge=False
+        while queue:
+            x,y=queue.popleft();edge|=x in (0,game.side-1) or y in (0,game.side-1)
+            for p in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+                if p in remaining:remaining.remove(p);component.add(p);queue.append(p)
+        if not edge:inland|=component
+    game._inland_water=inland;return inland
+
 def tile_tick(game,c):
     if game.turn%15:return
     for q in c.cities:
@@ -171,6 +198,8 @@ def tile_tick(game,c):
         q.state["plantations"]=sum(k=="plantation" for _,_,k in worked)
         q.state["mines"]=sum(k in ("precious","mine") for _,_,k in worked)
         q.state["precious"]=any(k=="precious" for _,_,k in worked)
+        if c.ability=="muisca":
+            q.state["lake"]=any((x-q.x)**2+(y-q.y)**2<=9 and not any(not z.destroyed and z.id!=q.id and ((x-z.x)**2+(y-z.y)**2,z.id)<((x-q.x)**2+(y-q.y)**2,q.id) for z in game.cities if abs(z.x-x)<=3 and abs(z.y-y)<=3) for x,y in inland_water(game))
 
 def laureate_tick(game,c):
     s=c.state;t=game.turn
@@ -214,6 +243,7 @@ def city(game,c,q,y):
         y["science"]+=1;y["culture"]+=int(s.get("revealed",0)>=100);y["gold"]+=int(s.get("revealed",0)>=200)
     if k=="muisca":
         if q.state.get("precious"):y["faith"]+=2;y["culture"]+=1
+        if q.state.get("lake"):y["gold"]+=1
         if "market" in b:y["faith"]+=1;y["gold"]+=min(2,q.state.get("mines",0))
     return True
 
