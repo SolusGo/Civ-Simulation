@@ -1,3 +1,7 @@
+## New: v4.2 Civilization Fidelity (alpha)
+
+[87-civ source and ability coverage dashboard](docs/V42_FIDELITY.md). Source-derived resource, city-yield and combat contracts are replacing legacy generic modifiers. This is a partial strategic port, not native CP151 or full mechanical parity.
+
 ## New: v4.1 balance and political atlas
 
 See [v4.1 design and calibration notes](docs/V41_BALANCE.md). The v4.0 release is preserved at commit dbdc51633ab297fa094508fa3b6995aea56c16bf. The replay now includes continental terrain, bounded territorial influence, borders, city/capital labels, siege fronts, zoom, pan and playback.
