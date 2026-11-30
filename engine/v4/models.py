@@ -82,7 +82,7 @@ class Civ:
 
     def trait(self, name):
         # Compress legacy multipliers: bespoke abilities carry more of the identity.
-        return 1 + .55*(self.profile[name]-1)
+        return 1 + .15*(self.profile[name]-1)
 
     def capital(self):
         return next((q for q in self.cities if q.capital and q.founder == self.id),None)
