@@ -258,6 +258,10 @@ def unit_factor(game,c,u,attack,target,opponents):
         if "scourge_hardened" in u.promotions:f*=1.10
         if attack and "bloodline" in u.promotions and any(o.hp<50 for o in opponents):f*=1.15
         if attack and t<s.get("momentum_until",0):f*=1.05
+    if k=="boulder" and attack and opponents:
+        # One combat round represents five model turns. Track one paired target.
+        project=u.state.get("project",{})
+        if project.get("target")==opponents[0].id and t-project.get("turn",-100)<=5:f*=1+.05*min(3,project.get("attempts",0))
     if k=="boulder" and target.terrain=="hill":
         if "route_reading" in u.promotions:f*=1.10
         if not attack and "gym_hopper_proxy" in u.promotions:f*=1.15
@@ -287,6 +291,15 @@ def after_battle(game,c,units,opponents,dead,attack):
             u.state["training"]=u.state.get("training",0)+10
             if attack and rank(u)==4:u.hp=min(100,u.hp+10)
         if k=="viltrum" and not quarantine(c):u.hp=min(100,u.hp+15)
+    if k=="boulder" and attack and opponents:
+        victim=opponents[0]
+        for u in live:
+            previous=u.state.get("project",{})
+            attempts=1+previous.get("attempts",0) if previous.get("target")==victim.id and game.turn-previous.get("turn",-100)<=5 else 1
+            if victim in dead:
+                if attempts>=3:u.hp=min(100,u.hp+15);u.xp+=5
+                u.state.pop("project",None)
+            else:u.state["project"]={"target":victim.id,"turn":game.turn,"attempts":attempts}
     if k=="white":
         for u in live:
             if u.kind=="kiyotaka":u.state["adaptation"]=u.state.get("adaptation",0)+2+int(u.hp<25)*2
