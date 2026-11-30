@@ -5,7 +5,7 @@ building and terrain rules use city state; unsupported native mechanics stay
 disabled. Numeric proxy coefficients need empirical calibration.
 """
 from collections import Counter
-from .fidelity import apply_city,qu_biomass,qu_tick,arachnid_tick,possession_terms
+from .fidelity import apply_city,qu_biomass,qu_tick,arachnid_tick,possession_terms,wealthy_tick
 
 # Every roster entry has a named controller. These rules model recurring city
 # conditions separately from legacy strategy traits; more complex state is below.
@@ -190,10 +190,7 @@ def tick(game,c):
     if k=="triumph" and t%10==0:s["momentum"]=max(0,s.get("momentum",0)-1)
     if k=="mirror" and s.get("lessons",0)>=2 and t>=s.get("cooldown",0) and game.at_war(c.id):
         s["lessons"]-=2;s["combat_until"]=t+3;s["cooldown"]=t+10
-    if k=="wealthy" and t>=100 and t%110==0:
-        for donor in sorted((o for o in game.civs if o.alive and o.id!=c.id),key=lambda o:(-o.gold,o.id))[:2]:
-            amount=donor.gold*.05 if donor.gold>=200 else 0
-            donor.gold-=amount;c.gold+=amount;mark(c,"audited_gold",amount)
+    if k=="wealthy":wealthy_tick(game,c)
     if k=="phone" and t>=300 and t%45==0:
         rivals=[o.id for o in game.civs if o.alive and o.id!=c.id and o.id not in s.setdefault("phones",[])]
         if rivals:s["phones"].append(rivals[0]);c.gold+=8;c.research+=.08
