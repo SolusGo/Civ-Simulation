@@ -83,6 +83,8 @@ class Game:
         return result
     def capture(self,a,b,q):
         b.cities.remove(q)
+        b.state.get("forms",{}).pop(str(q.id),None)
+        q.buildings.discard("courthouse")
         if a.ability in RESTRICT_KEEP:
             q.destroyed=True;q.owner=-1
             if q.capital:self.razed.setdefault(q.founder,a.id)
@@ -109,17 +111,17 @@ class Game:
         self.log("elimination",c.name+" is eliminated",[c.id])
     def recover(self,c):
         for u in list(c.army):
-            if u.return_turn>=0 and self.turn>=u.return_turn:
+            if u.return_turn>=0 and (self.turn>=u.return_turn or u.home_owner not in self.enemies(c.id)):
                 old=self.civs[u.home_owner]
                 if old.alive:
                     c.army.remove(u);old.army.append(u);u.owner=old.id;u.city=(old.capital() or old.cities[0]).id
                 u.return_turn=-1;u.home_owner=-1
         for u in c.army:
             if not any(q.id==u.city for q in c.cities):u.city=c.cities[0].id
-            u.supply=min(1.,u.supply+.035);u.hp=min(100.,u.hp+(1.7 if not self.at_war(c.id) else .45))
+            u.supply=min(1.,u.supply+.035);u.hp=min(100.,u.hp+(1.7 if not self.at_war(c.id) else .45)+(5 if "apex" in u.promotions else 0)+(5 if u.kind=="armoured" and "regeneration" in c.state.get("nodes",[]) else 0))
             if not u.role and u.tier<c.era and c.gold>=12:
                 c.gold-=12;u.tier+=1
-        upkeep=.025*len(c.army)*(1+c.era*.12)
+        upkeep=0 if c.ability=="fleshborn" else .025*len(c.army)*(1+c.era*.12)
         if c.gold<upkeep:
             for u in c.army:u.supply=max(.55,u.supply-.04)
         c.gold=max(0,c.gold-upkeep)
@@ -277,7 +279,7 @@ class Game:
             if self.record and (t%self.cfg["snapshot_every"]==0 or self.winner or t==self.cfg["max_turn"]):self.snapshots.append(self.frame())
             if self.winner:break
         self.check()
-        return {"model":"4.1-alpha","seed":self.seed,"settings":self.cfg,"roster":[c.profile for c in self.civs],
+        return {"model":"4.2-alpha","seed":self.seed,"settings":self.cfg,"roster":[c.profile for c in self.civs],
             "world":{"side":self.side,"city_states":self.citystates,"terrain":self.terrain},"winner":self.winner,"endturn":self.turn,
             "final":self.frame(),"snapshots":self.snapshots,"events":self.events,"ability_state":[c.state for c in self.civs],
             "matchups":[[a,b,n] for (a,b),n in sorted(self.matchups.items())]}
