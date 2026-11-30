@@ -21,6 +21,7 @@ class City:
     queue: str = ""
     happiness: float = 0.
     specialists: int = 0
+    state: dict = field(default_factory=dict)
 
 @dataclass
 class Formation:
