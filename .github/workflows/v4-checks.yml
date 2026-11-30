@@ -36,5 +36,5 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: v45-full-campaign
+          name: v46-full-campaign
           path: output/v4/

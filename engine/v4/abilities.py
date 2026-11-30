@@ -8,6 +8,7 @@ from collections import Counter
 from . import fidelity_wave2 as wave2
 from . import fidelity_wave3 as wave3
 from . import fidelity_wave4 as wave4
+from . import fidelity_wave5 as wave5
 from .fidelity import apply_city,qu_biomass,qu_tick,arachnid_tick,possession_terms,wealthy_tick
 
 # Every roster entry has a named controller. These rules model recurring city
@@ -89,7 +90,7 @@ def mark(c,key,amount=1):
 
 def city_yields(game,c,q,y):
     key=c.ability
-    if wave4.city(game,c,q,y) or wave3.city(game,c,q,y) or wave2.city(game,c,q,y) or apply_city(game,c,q,y):
+    if wave5.city(game,c,q,y) or wave4.city(game,c,q,y) or wave3.city(game,c,q,y) or wave2.city(game,c,q,y) or apply_city(game,c,q,y):
         mark(c,"city_activations");return y
     yield_name,amount,condition=CITY_RULES[key]
     if qualifies(game,c,q,condition):
@@ -117,8 +118,6 @@ def combat_factor(game,c,attack):
     k=c.ability;s=c.state;t=game.turn
     f=1.
     if k=="triumph": f+=.02*s.get("momentum",0)
-    if k=="urgal" and t%160<32: f*=1.22
-    if k=="jin" and 180<t<660: f*=1.15
     if k=="summer" and (max(1,t)-1)%51>=39: f*=1.20
     if k=="octopus" and s.get("resolution")=="Defence": f*=1.10
     if k=="mirror" and t<s.get("combat_until",0): f*=1.10
@@ -149,6 +148,7 @@ def tick(game,c):
     wave2.tick(game,c)
     wave3.tick(game,c)
     wave4.tick(game,c)
+    wave5.tick(game,c)
     if k=="boundless": s["workforce"]=min(80,c.cities[0].population*3)
     if k=="qu":qu_tick(game,c)
     if k=="arachnid":arachnid_tick(game,c)
@@ -177,9 +177,6 @@ def tick(game,c):
     if k=="mirror" and s.get("lessons",0)>=2 and t>=s.get("cooldown",0) and game.at_war(c.id):
         s["lessons"]-=2;s["combat_until"]=t+3;s["cooldown"]=t+10
     if k=="wealthy":wealthy_tick(game,c)
-    if k=="phone" and t>=300 and t%45==0:
-        rivals=[o.id for o in game.civs if o.alive and o.id!=c.id and o.id not in s.setdefault("phones",[])]
-        if rivals:s["phones"].append(rivals[0]);c.gold+=8;c.research+=.08
     if k=="t1":
         roles=["Zeus","Oner","Faker","Gumayusi","Keria"]
         for u in c.army:
@@ -208,7 +205,7 @@ def tick(game,c):
         chosen=sorted(candidates,key=lambda p:(p[1].hp,p[1].id))[:capacity]
         duration,cooldown,_=possession_terms(k,c.era,len(chosen),mastery)
         for other,u in chosen:
-            other.army.remove(u);c.army.append(u);u.home_owner=other.id;u.owner=c.id
+            other.army.remove(u);c.army.append(u);u.home_owner=other.id;u.owner=c.id;u.state.pop("potion_until",None)
             u.return_turn=t+duration;u.city=(c.capital() or c.cities[0]).id
             mark(c,"possessions");game.log("ability",c.name+" possesses an enemy formation",[c.id,other.id])
         s["possess_until"]=t+cooldown

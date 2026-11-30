@@ -16,6 +16,7 @@ from .fidelity import formation_power
 from . import fidelity_wave2 as wave2
 from . import fidelity_wave3 as wave3
 from . import fidelity_wave4 as wave4
+from . import fidelity_wave5 as wave5
 from .victories import capital_target, vote_target, domination_eligible, progress, cultural_eligible, projected_eta
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -63,6 +64,7 @@ class Game:
     def add_unit(self,c,q,kind,strength,role=""):
         u=Formation(self.next_unit,c.id,q.id,kind,strength,role=role,tier=c.era if not role else 0)
         wave3.init_unit(c,u)
+        wave5.init_unit(c,u)
         self.next_unit+=1;c.army.append(u);return u
     def live(self):return [c for c in self.civs if c.alive]
     def enemies(self,i):return sorted(k[1] if k[0]==i else k[0] for k in self.wars if i in k)
@@ -123,7 +125,7 @@ class Game:
             if u.return_turn>=0 and (self.turn>=u.return_turn or u.home_owner not in self.enemies(c.id)):
                 old=self.civs[u.home_owner]
                 if old.alive:
-                    c.army.remove(u);old.army.append(u);u.owner=old.id;u.city=(old.capital() or old.cities[0]).id
+                    c.army.remove(u);old.army.append(u);u.owner=old.id;u.city=(old.capital() or old.cities[0]).id;u.state.pop("potion_until",None)
                 u.return_turn=-1;u.home_owner=-1
         for u in c.army:
             if not any(q.id==u.city for q in c.cities):u.city=c.cities[0].id
@@ -192,8 +194,9 @@ class Game:
             committed.update(u.id for u in attackers+defenders)
             for u in attackers:u.city=origin.id
             for u in defenders:u.city=target.id
-            ap=sum(formation_power(a,u,True,target,defenders,attackers)*wave2.unit_factor(self,a,u,True,target)*wave3.unit_factor(self,a,u,True,target,defenders)*wave4.unit_factor(self,a,u,True,target,defenders,attackers) for u in attackers)*combat_factor(self,a,True)/(1+dist/50)
-            dp=(sum(formation_power(b,u,False,target,attackers,defenders)*wave2.unit_factor(self,b,u,False,target)*wave3.unit_factor(self,b,u,False,target,attackers)*wave4.unit_factor(self,b,u,False,target,attackers,defenders) for u in defenders)+target.population*2+(10 if "walls" in target.buildings else 0))*combat_factor(self,b,False)
+            ap=sum(formation_power(a,u,True,target,defenders,attackers)*wave2.unit_factor(self,a,u,True,target)*wave3.unit_factor(self,a,u,True,target,defenders)*wave4.unit_factor(self,a,u,True,target,defenders,attackers)*wave5.unit_factor(self,a,u,True,target,defenders,attackers) for u in attackers)*combat_factor(self,a,True)/(1+dist/50)
+            dp=(sum(formation_power(b,u,False,target,attackers,defenders)*wave2.unit_factor(self,b,u,False,target)*wave3.unit_factor(self,b,u,False,target,attackers)*wave4.unit_factor(self,b,u,False,target,attackers,defenders)*wave5.unit_factor(self,b,u,False,target,attackers,defenders) for u in defenders)+target.population*2+(10 if "walls" in target.buildings else 0))*combat_factor(self,b,False)
+            if b.ability=="jin" and "wallbastion" in target.buildings:dp+=10
             if b.ability=="white":dp+=(target.population*2+(10 if "walls" in target.buildings else 0))*(.0025*(target.state.get("defense_stacks",0)+b.state.get("foreign_city_losses",0)))
             if b.ability=="children" and self.turn<b.state.get("protection_until",0):dp+=(target.population*2+(10 if "walls" in target.buildings else 0))*.2
             if any(u.role=="Faker" for u in attackers):dp*=.9
@@ -208,6 +211,8 @@ class Game:
             wave3.after_battle(self,b,defenders,attackers,dead_a,False)
             wave4.after_battle(self,a,attackers,defenders,dead_b,True)
             wave4.after_battle(self,b,defenders,attackers,dead_a,False)
+            wave5.after_battle(self,a,attackers,defenders,dead_b,True)
+            wave5.after_battle(self,b,defenders,attackers,dead_a,False)
             wave4.reconstruct(self,a,dead_a);wave4.reconstruct(self,b,dead_b)
             if a.ability=="lost":wave2.victory(self,a,kills=dl,q=target)
             if b.ability=="lost":wave2.victory(self,b,kills=al,q=target)
@@ -244,7 +249,7 @@ class Game:
         # Every major's 2 delegates may endorse exactly one candidate.
         for c in live:
             if c.aim=="Diplomacy":continue
-            options=[o for o in live if o.aim=="Diplomacy" and o.id!=c.id and o.id not in self.enemies(c.id)]
+            options=[o for o in live if o.aim=="Diplomacy" and o.id!=c.id and o.id not in self.enemies(c.id) and not (o.ability=="phone" and c.id in o.state.get("phones",[]))]
             if not options:continue
             o=max(options,key=lambda o:(o.trait("diplomacy")*(o.alliances+1)/(1+o.threat),-o.id))
             if o.alliances>=2 and o.id not in self.enemies(c.id) and o.threat<.97:
@@ -305,7 +310,7 @@ class Game:
             if self.record and (t%self.cfg["snapshot_every"]==0 or self.winner or t==self.cfg["max_turn"]):self.snapshots.append(self.frame())
             if self.winner:break
         self.check()
-        return {"model":"4.5-alpha","seed":self.seed,"settings":self.cfg,"roster":[c.profile for c in self.civs],
+        return {"model":"4.6-alpha","seed":self.seed,"settings":self.cfg,"roster":[c.profile for c in self.civs],
             "world":{"side":self.side,"city_states":self.citystates,"terrain":self.terrain},"winner":self.winner,"endturn":self.turn,
             "final":self.frame(),"snapshots":self.snapshots,"events":self.events,"ability_state":[c.state for c in self.civs],
             "matchups":[[a,b,n] for (a,b),n in sorted(self.matchups.items())]}
