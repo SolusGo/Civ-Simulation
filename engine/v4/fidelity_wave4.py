@@ -66,7 +66,8 @@ def government_tick(game,c):
             a=q.state
             target=2+sum(q.population>=v for v in (4,7,10,14,19))
             houses=a.setdefault("houses",[])
-            if len(houses)<target and (not houses or t%15==0):houses.append({"id":len(houses),"loyalty":70,"influence":1})
+            if not houses:houses.extend({"id":i,"loyalty":70,"influence":1} for i in range(2))
+            elif len(houses)<target and t%15==0:houses.append({"id":len(houses),"loyalty":70,"influence":1})
             if not houses:continue
             if t%15==0:
                 for h in houses:
@@ -201,6 +202,7 @@ def on_train(game,c,q,u):
         if c.state.get("chapter",0)>=2:u.xp+=5
     if k=="sky" and c.state.get("joy",0)>=50:u.xp+=5
     if k=="shattered" and c.era==0 and u.kind=="infantry":u.promotions.add("legion")
+    if k=="filthy" and c.era>=4 and u.kind=="infantry":u.promotions.add("peace_lord")
 
 def upgrade(c,u):
     if c.ability=="relentless":u.state["reinvention"]=min(4 if c.state.get("chapter",0)>=6 else 3,u.state.get("reinvention",0)+1)
@@ -265,6 +267,7 @@ def after_battle(game,c,units,opponents,dead,attack):
         u=live[i%len(live)]
         if k=="relentless":u.hp=min(100,u.hp+3*u.state.get("reinvention",0))
         if k=="dual" and "zeal" in u.promotions:u.hp=min(100,u.hp+10)
+        if k=="filthy" and "peace_lord" in u.promotions:add(s,"filthy_points",5)
         if k=="messi" and len(live)>=3:
             if s.get("assist_turn")!=t:s["assist_turn"]=t;s["assists_paid"]=0
             if s["assists_paid"]<2:
@@ -279,6 +282,7 @@ def reconstruct(game,c,dead):
         if s["reconstructed_now"]>=2:break
         if u.role or u.kind in ("naval","air","fighter","destroyer","testudon") or u.return_turn>=0 or u.state.get("returned_turn")==t:continue
         free="hollowhound" in u.promotions and t>=s.get("second_skin_ready",0)
+        if u in c.army:continue
         if not free and s.get("anima",0)<1:continue
         if free:s["second_skin_ready"]=t+15
         else:s["anima"]-=1
