@@ -1,0 +1,1449 @@
+{
+  "schema": 1,
+  "scope": "Source inventory, not native parity. Individual paths require verification.",
+  "entries": [
+    {
+      "id": "paradise",
+      "name": "The Boy Who Touched Paradise",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "TheBoyWhoTouchedParadise/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| The Boy Who Touched Paradise | Lionel Messi | Great Person culture, national expectations and recovery | [Strategy](docs/strategy/TheBoyWhoTouchedParadise.md) · [Full rules](TheBoyWhoTouchedParadise/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "relentless",
+      "name": "The Relentless Seven",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "CristianoRonaldo/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| The Relentless Seven | Cristiano Ronaldo | Preserved military veterans and a seven-chapter career | [Strategy](docs/strategy/CristianoRonaldo.md) · [Full rules](CristianoRonaldo/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "rouls",
+      "name": "The Rou’ls Ascendancy",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "RoulsAscendancy/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| Rou'ls Ascendancy | Trent Rou'ls, the Unbodied | Veteran attrition and positional warfare | [Strategy](docs/strategy/RoulsAscendancy.md) · [Full rules](RoulsAscendancy/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "luna",
+      "name": "The Luna Network",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "LunaNetwork/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| Luna Network | GPT-5.6 Luna | Wide expansion and construction tempo | [Strategy](docs/strategy/LunaNetwork.md) · [Full rules](LunaNetwork/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "terra",
+      "name": "The Terra Framework",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "TerraFramework/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| Terra | GPT-5.6 Terra | Planned city specialization and terrain-aware infantry | [Strategy](docs/strategy/TerraFramework.md) · [Full rules](TerraFramework/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "capano",
+      "name": "The Capano Circuit",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "CapanoCircuit/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| The Capano Circuit | Enrico Capano | Patient combat projects and terrain-trained veterans | [Strategy](docs/strategy/CapanoCircuit.md) · [Full rules](CapanoCircuit/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "filthy",
+      "name": "The Filthy Realm",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "FilthyRealm/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| The Filthy Realm | Filthy Frank | Foreign-city disruption and timed active control | [Strategy](docs/strategy/FilthyRealm.md) · [Full rules](FilthyRealm/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "dual",
+      "name": "The Dual Order",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "DualOrder/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| The Dual Order | Grandmaster Severin | Faith-supported military infrastructure and defensive campaigning | [Strategy](docs/strategy/DualOrder.md) · [Full rules](DualOrder/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "roman",
+      "name": "The RomanGladius Network",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "RomanGladiusNetwork/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| RomanGladius Network | Lachlan \"RomanGladius\" | Population management and a stable wide economy | [Strategy](docs/strategy/RomanGladiusNetwork.md) · [Full rules](RomanGladiusNetwork/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "messi",
+      "name": "The Eternal Number Ten",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "EternalNumberTen/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| Eternal Number Ten | Lionel Messi | Great People, diplomacy and a permanent career progression | [Strategy](docs/strategy/EternalNumberTen.md) · [Full rules](EternalNumberTen/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "sky",
+      "name": "The Boy Beyond the Sky",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "MasayaBeyondSky/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| Beyond the Sky | Masaya Hinata | Exploration-driven mobile land warfare | [Strategy](docs/strategy/MasayaBeyondSky.md) · [Full rules](MasayaBeyondSky/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "firstnight",
+      "name": "The First Night",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "PaulsoaresJr/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| The First Night | PaulsoaresJr | Exploration and early memories with later recall | [Strategy](docs/strategy/PaulsoaresJr.md) · [Full rules](PaulsoaresJr/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "viltrum",
+      "name": "The Viltrum Empire",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "ViltrumEmpire/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| Viltrum | Grand Regent Thragg | Conquest momentum with an unavoidable biological crisis | [Strategy](docs/strategy/ViltrumEmpire.md) · [Full rules](ViltrumEmpire/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "token",
+      "name": "The Tokenized Intelligence",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "TokenizedIntelligence/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| Token Network | Axiom, Keeper of Context | A shared resource economy with selectable tactical and economic tools | [Strategy](docs/strategy/TokenizedIntelligence.md) · [Full rules](TokenizedIntelligence/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "sol",
+      "name": "The Sol Intellect",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "SolIntellect/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| Sol Intellect | GPT-5.6 Sol | Tall specialist science and patient construction | [Strategy](docs/strategy/SolIntellect.md) · [Full rules](SolIntellect/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "kingdoms",
+      "name": "The Kingdoms",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "TheKingdoms/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| The Kingdoms | The Throne | Political stability, controlled expansion and named guards | [Strategy](docs/strategy/TheKingdoms.md) · [Full rules](TheKingdoms/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "shattered",
+      "name": "The Shattered Empire",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "TheShatteredEmpire/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| Shattered Empire | The Last Emperor | A strong initial footprint constrained by provincial politics | [Strategy](docs/strategy/TheShatteredEmpire.md) · [Full rules](TheShatteredEmpire/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "lastcity",
+      "name": "The Last City",
+      "repository": "SolusGo/CoolWackyCivs",
+      "path": "TheLastCity/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "588f445c2518e19eb3dc0124efa55023ea1da4a8",
+        "roster_excerpt": "| The Last City | The Warden | One-city survival and siege preparation | [Strategy](docs/strategy/TheLastCity.md) · [Full rules](TheLastCity/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "boundless",
+      "name": "The Boundless City",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheBoundlessCity/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| The Boundless City | The First Architect | One expanding municipality with a finite workforce | [Strategy](docs/strategy/TheBoundlessCity.md) · [Full rules](TheBoundlessCity/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "pigeons",
+      "name": "The Republic of Pigeons",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheRepublicOfPigeons/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| Pigeon Republic | Postmaster General Coo | Protected land trade and distributed origin-city yields | [Strategy](docs/strategy/TheRepublicOfPigeons.md) · [Full rules](TheRepublicOfPigeons/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "indigo",
+      "name": "The Indigo Champion",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TrainerRed/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| Indigo Champion | Trainer Red | An irreplaceable veteran team and selected tactical tools | [Strategy](docs/strategy/TrainerRed.md) · [Full rules](TrainerRed/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "mcpvp",
+      "name": "McPvP — The Endless Lobby",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "McPvP/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| McPvP | The Old Guard | Objective warfare, mobility and persistent Server Legacy | [Strategy](docs/strategy/McPvP.md) · [Full rules](McPvP/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "children",
+      "name": "The Children of the Kingdom",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheChildrenOfTheKingdom/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| Children of the Kingdom | The Faithful | A fixed prayer cycle with permanent capital development | [Strategy](docs/strategy/TheChildrenOfTheKingdom.md) · [Full rules](TheChildrenOfTheKingdom/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "twelfth",
+      "name": "The Twelfth Hour",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheTwelfthHour/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| The Twelfth Hour | The Keeper of Seconds | Developed-city industry and a synchronized six-turn economy | [Strategy](docs/strategy/TheTwelfthHour.md) · [Full rules](TheTwelfthHour/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "circus",
+      "name": "The Wandering Circus",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheWanderingCircus/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| The Wandering Circus | Ringmaster Aurelio | Worker logistics and recurring local cultural festivals | [Strategy](docs/strategy/TheWanderingCircus.md) · [Full rules](TheWanderingCircus/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "cats",
+      "name": "The 11 Cats",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "The11Cats/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| The 11 Cats | Austin | Peaceful city specialization through a persistent household | [Strategy](docs/strategy/The11Cats.md) · [Full rules](The11Cats/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "saba",
+      "name": "The Kingdom of Saba",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "KingdomOfSaba/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| Saba | Karib'il Watar | Low-management River settlement and practical early defense | [Strategy](docs/strategy/KingdomOfSaba.md) · [Full rules](KingdomOfSaba/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "substitute",
+      "name": "The Substitute Classroom",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheSubstituteClassroom/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| Substitute Classroom | Mr. Garvey | Timed economic choices with a risky combat surge | [Strategy](docs/strategy/TheSubstituteClassroom.md) · [Full rules](TheSubstituteClassroom/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "conical",
+      "name": "The Conical Union",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheConicalUnion/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| The Conical Union | High Marshal Bollard | Connected secondary cities and efficient worker logistics | [Strategy](docs/strategy/TheConicalUnion.md) · [Full rules](TheConicalUnion/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "bell",
+      "name": "The Kingdom of the Unrung Bell",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "KingdomOfTheUnrungBell/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| Unrung Bell | Keeper Sable | Peaceful accumulation followed by a limited territorial response | [Strategy](docs/strategy/KingdomOfTheUnrungBell.md) · [Full rules](KingdomOfTheUnrungBell/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "urgal",
+      "name": "The Urgal",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheUrgal/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| The Urgal | Urgal | Snapshot-based melee timing attacks | [Strategy](docs/strategy/TheUrgal.md) · [Full rules](TheUrgal/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "jin",
+      "name": "The Jin Dynasty",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "JinDynasty/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| Jin | Wanyan Aguda | Resource-backed cavalry, selected landmarks and tributary logistics | [Strategy](docs/strategy/JinDynasty.md) · [Full rules](JinDynasty/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "threshold",
+      "name": "The Threshold Court",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheThresholdCourt/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| The Threshold Court | Queen Elsewhere | A paid defensive reinforcement network between owned cities | [Strategy](docs/strategy/TheThresholdCourt.md) · [Full rules](TheThresholdCourt/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "honeycomb",
+      "name": "The Honeycomb Commonwealth",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheHoneycombCommonwealth/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| Honeycomb Commonwealth | Speaker Mellia | Worked-Plantation specialization and protected agrarian development | [Strategy](docs/strategy/TheHoneycombCommonwealth.md) · [Full rules](TheHoneycombCommonwealth/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "laureate",
+      "name": "The Laureate Commonwealth",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheLaureateCommonwealth/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| Laureate Commonwealth | Laurea | Achievement-fed Golden Ages and cultured military finishing | [Strategy](docs/strategy/TheLaureateCommonwealth.md) · [Full rules](TheLaureateCommonwealth/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "t1",
+      "name": "T1 — The ZOFGK Dynasty",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "T1ZOFGK/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| T1 | Faker | Five persistent roles and long-lived upgrade development | [Strategy](docs/strategy/T1ZOFGK.md) · [Full rules](T1ZOFGK/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "drafts",
+      "name": "The Republic of First Drafts",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheRepublicOfFirstDrafts/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| The Republic of First Drafts | Editor-in-Chief Marginalia | Institutional variety and permanent first-possession rewards | [Strategy](docs/strategy/TheRepublicOfFirstDrafts.md) · [Full rules](TheRepublicOfFirstDrafts/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "lantern",
+      "name": "The Lantern Fleet",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheLanternFleet/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| The Lantern Fleet | High Keeper Maren | Defensive coastal development and turn-start naval snapshots | [Strategy](docs/strategy/TheLanternFleet.md) · [Full rules](TheLanternFleet/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "triumph",
+      "name": "The Triumphal Imperium",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheTriumphalImperium/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| The Triumphal Imperium | Imperator Aurelion | Earned Victory Momentum, military mobilisation and relentless offensives | [Strategy](docs/strategy/TheTriumphalImperium.md) · [Full rules](TheTriumphalImperium/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "freehold",
+      "name": "The Freehold of Una Court",
+      "repository": "SolusGo/Freehold-of-Una-Court",
+      "path": "docs/civilizations/freehold.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "9d2d809b5cb995f5e4a0aafabae4119e9d2c0064",
+        "roster_excerpt": "| 🐕 <a id=\"freehold\"></a> **[Freehold of Una Court](docs/civilizations/freehold.md)** | Companions & empire growth | Era-scaled city bonuses; adjacent Buddy doubles the bonuses and Trentrouls' strength. Possess nearby enemies. | **Trentrouls** hero · **Buddy** companion · **Centrelink** (Bank) | — |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "dominion",
+      "name": "The Dominion of Una Court",
+      "repository": "SolusGo/Freehold-of-Una-Court",
+      "path": "docs/civilizations/dominion.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "9d2d809b5cb995f5e4a0aafabae4119e9d2c0064",
+        "roster_excerpt": "| 🔴 <a id=\"dominion\"></a> **[Dominion of Una Court](docs/civilizations/dominion.md)** | Aggression & risky exchanges | Body Swap lends an enemy Trentrouls' original body. Active swaps double city bonuses and grant Golden Age Points. | **Trentrouls** hero · **Centrelink** (Bank) | — |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "ultimate",
+      "name": "The Ultimate Possessor",
+      "repository": "SolusGo/Freehold-of-Una-Court",
+      "path": "docs/civilizations/ultimate-possession.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "9d2d809b5cb995f5e4a0aafabae4119e9d2c0064",
+        "roster_excerpt": "| 🌀 <a id=\"ultimate-possession\"></a> **[Ultimate Possession](docs/civilizations/ultimate-possession.md)** | Army control & tactical warfare | Possess **1–8 enemy or Barbarian units** near friendly cities and military units, with capacity increasing by era. | **Golden Retriever** (Scout) · **Centrelink** (Bank) · **3 Una Court** National Wonder | — |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "softkitty",
+      "name": "The Soft Kitty Serenader",
+      "repository": "SolusGo/Freehold-of-Una-Court",
+      "path": "docs/civilizations/soft-kitty.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "9d2d809b5cb995f5e4a0aafabae4119e9d2c0064",
+        "roster_excerpt": "| 🎵 <a id=\"soft-kitty\"></a> **[Soft Kitty Serenader](docs/civilizations/soft-kitty.md)** | Culture, Tourism & diplomacy | Sing to peaceful rivals for Culture, targeted Tourism and allied city-state influence; unfriendly audiences can cause backlash. | **Hopeless Romantic** (Great Musician) · **Comfort Room** (Opera House) | ✓ |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "library",
+      "name": "The Library Exile",
+      "repository": "SolusGo/Freehold-of-Una-Court",
+      "path": "docs/civilizations/library-exile.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "9d2d809b5cb995f5e4a0aafabae4119e9d2c0064",
+        "roster_excerpt": "| 📚 <a id=\"library-exile\"></a> **[Library Exile](docs/civilizations/library-exile.md)** | Tall Science & Culture | Hostile majors strengthen School Libraries. Your first friend becomes the permanent Visitor, rewarding renewed friendship. | **iPad Reader** (Great Writer) · **School Library** (Library) | ✓ |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "phone",
+      "name": "The Phone Stealer",
+      "repository": "SolusGo/Freehold-of-Una-Court",
+      "path": "docs/civilizations/phone-stealer.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "9d2d809b5cb995f5e4a0aafabae4119e9d2c0064",
+        "roster_excerpt": "| 📱 <a id=\"phone-stealer\"></a> **[Phone Stealer](docs/civilizations/phone-stealer.md)** | Espionage & Capital growth | Spies steal one Phone per rival; the Stash supplies Science, Gold, Culture and Happiness at a diplomatic cost. | **Una Court Butler** (Worker) · **Centrelink** (Bank) | ✓ |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "princedom",
+      "name": "The Princedom of Una Court",
+      "repository": "SolusGo/Freehold-of-Una-Court",
+      "path": "docs/civilizations/princedom.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "9d2d809b5cb995f5e4a0aafabae4119e9d2c0064",
+        "roster_excerpt": null
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "wealthy",
+      "name": "The Wealthy of Una Court",
+      "repository": "SolusGo/Freehold-of-Una-Court",
+      "path": "docs/civilizations/wealthy.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "9d2d809b5cb995f5e4a0aafabae4119e9d2c0064",
+        "roster_excerpt": "| 💰 <a id=\"wealthy\"></a> **[Wealthy of Una Court](docs/civilizations/wealthy.md)** | Gold, infrastructure & city-state alliances | Audit wealthy rivals for real Gold transfers, enjoy doubled Centrelink benefits and collect an era-scaled luxury allowance. | **Enhanced Centrelink** (Bank) · **3 Una Court** (Palace) | — |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "browser",
+      "name": "The Possession Browsers",
+      "repository": "SolusGo/PatreonBrowserTrent",
+      "path": "README.md",
+      "inventory_source": null,
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "boulder",
+      "name": "The Boulder Circuit",
+      "repository": "SolusGo/GabrielBoulderingCiv",
+      "path": "README.md",
+      "inventory_source": null,
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "azul",
+      "name": "Azul Baronis",
+      "repository": "SolusGo/AzulBaronis",
+      "path": "README.md",
+      "inventory_source": null,
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "fleshborn",
+      "name": "The Fleshborn Chorus",
+      "repository": "SolusGo/TheFleshbornChorus",
+      "path": "README.md",
+      "inventory_source": null,
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "jetstar",
+      "name": "Jetstar",
+      "repository": "SolusGo/Jetstar-civ",
+      "path": "README.md",
+      "inventory_source": null,
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "yesterday",
+      "name": "The Commonwealth of Yesterday",
+      "repository": "SolusGo/TheCommonwealthofYesterdayCiv5Mod",
+      "path": "README.md",
+      "inventory_source": null,
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "colony",
+      "name": "The Colony",
+      "repository": "SolusGo/GabrielTheColonyMind",
+      "path": "README.md",
+      "inventory_source": null,
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "kadamba",
+      "name": "Kadamba Dynasty of Goa",
+      "repository": "SolusGo/Kadamba_Goa",
+      "path": "README.md",
+      "inventory_source": null,
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "white",
+      "name": "The Fourth Generation White Room",
+      "repository": "SolusGo/KidKiyotakaCiv",
+      "path": "README.md",
+      "inventory_source": null,
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "covenant",
+      "name": "The Covenant",
+      "repository": "SolusGo/CoolWackyCivs2",
+      "path": "TheCovenant/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "975c37e2ced0a2fecd42c7c85f14fb62f13ce4b0",
+        "roster_excerpt": "| The Covenant | The Scribe | Skippable Scripture recall, spaced reviews and recurring exams | [Strategy](docs/strategy/TheCovenant.md) · [Full rules](TheCovenant/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "almost",
+      "name": "The Ministry of Almost",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheMinistryOfAlmost/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "See the [civilization guide](TheMinistryOfAlmost/README.md), [winning strategy](docs/strategy/TheMinistryOfAlmost.md), [CP audit](docs/Compatibility.md) and [manual acceptance checklist](docs/Testing.md)."
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "hollow",
+      "name": "The Hollow Choir",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheHollowChoir/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "See the [Choir guide](TheHollowChoir/README.md), [strategy](docs/strategy/TheHollowChoir.md) and [implementation/testing report](docs/HollowChoirTesting.md). The Hollow Choir ships original crystal portraits, a civilization emblem, and illustrations of Resonance. Automated coverage includes active-row inheritance and terrain/lifecycle Lua51 mocks; **no in-game test pass is claimed**."
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "summer",
+      "name": "The Seventeenth Summer",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheSeventeenthSummer/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "The cycle advances once per post-economy owner-turn, changing combat immediately and scheduling city bonuses for the **next payout**. It persists through saves and reconciles cities, upgrades and transfers. See the [Summer guide](TheSeventeenthSummer/README.md), [strategy](docs/strategy/TheSeventeenthSummer.md) and [source/acceptance report](docs/SeventeenthSummerTesting.md). The custom portraits and First Emergence scenes are covered in the [art guide](docs/DailyExpansion_021_035_Art.md). The active unit panel can show Brood Lineage as a passive promotion. Wacky3 leaves unit panels to Community Patch and installed UI mods. Automated checks pass; **native in-game acceptance remains outstanding**."
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "timetable",
+      "name": "The Perpetual Timetable",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/ThePerpetualTimetable/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "Owner-turn reconciliation is **post-economy** and governs the next payout after evaluation. Route changes without direct callbacks wait until that next owner evaluation and its following payout. Original PNG/DDS artwork supplies every portrait and the static leader scene; native Worker/Workshop world art is retained. See the [civilization guide](ThePerpetualTimetable/README.md), [strategy](docs/strategy/ThePerpetualTimetable.md), [testing/timing contract](docs/TimetableTesting.md) and [complete implementation report](docs/TimetableImplementationReport.md). **Native in-game acceptance remains outstanding.**"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "candle",
+      "name": "The Candlekeeper's Covenant",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheCandlekeepersCovenant/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "Original Seraphine/candle artwork supplies 30 DDS assets and a static scene. Any human slot is supported in sequential single-player; post-economy evaluations govern the next payout. See the [civilization guide](TheCandlekeepersCovenant/README.md), [strategy](docs/strategy/TheCandlekeepersCovenant.md), [native checklist](docs/CovenantTesting.md) and [implementation report](docs/CovenantImplementationReport.md). **Native in-game acceptance remains outstanding**, including economic timing, save serialization and actual combat. Entirely unobservable scripted transitions are documented limitations."
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "paleo",
+      "name": "The Paleontological Directorate",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/ThePaleontologicalDirectorate/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| The Paleontological Directorate | Library +1 Science; independently University +1 Culture, including free/replacement buildings | Fossil Expedition: Movement/Sight/successful excavation Science. Natural History Museum: +2 Science/+1 Culture | [Complete guide](ThePaleontologicalDirectorate/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "lost",
+      "name": "Department of Lost Things",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheDepartmentOfLostThings/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| Department of Lost Things | Up to four saved Curios per city from nearby genuine combat kills; +1 Culture/+1 Science each | Retrieval Officer: Sight/anti-Barbarian strength. Lost Property Office: +1 Culture/+1 Gold per Curio | [Complete guide](TheDepartmentOfLostThings/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "scarecrow",
+      "name": "Assembly of Scarecrows",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheAssemblyOfScarecrows/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| Assembly of Scarecrows | Three owned unpillaged Farms: +2 Culture/+1 Production; six add +2 Food | Wicker Sentinel: Sight/native friendly strength. Harvest Bell: +1 Culture and capped Farm Gold | [Complete guide](TheAssemblyOfScarecrows/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "makuria",
+      "name": "Kingdom of Makuria",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheKingdomOfMakuria/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| Kingdom of Makuria | A Walls-class building grants its city +1 Culture/+1 Faith | Nubian Bowman: Sight/+15% defense only. Painted Church: +1 Culture/+1 Science | [Complete guide](TheKingdomOfMakuria/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "salt",
+      "name": "The Salt Road Compact",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheSaltRoadCompact/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| The Salt Road Compact | Binary active outgoing land-route condition: +2 Production/+1 Culture per origin city | Dune Escort: Sight/Desert-target attack and Desert defense. Salt Exchange: +1 Food/+1 Gold and conditional +1 Science | [Complete guide](TheSaltRoadCompact/README.md) |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "ryukyu",
+      "name": "Kingdom of Ryukyu",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/KingdomOfRyukyu/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 021 | [Kingdom of Ryukyu](KingdomOfRyukyu/README.md) | Shō Shin | Shuri |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "mirror",
+      "name": "The Mirrorbound Republic",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheMirrorboundRepublic/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 022 | [The Mirrorbound Republic](TheMirrorboundRepublic/README.md) | First Reflector Caelis | Verity |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "kites",
+      "name": "Kingdom of a Thousand Kites",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/KingdomOfAThousandKites/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 023 | [Kingdom of a Thousand Kites](KingdomOfAThousandKites/README.md) | Sky-King Aeral | Windspire |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "postal",
+      "name": "The Postal Sovereignty",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/ThePostalSovereignty/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 024 | [The Postal Sovereignty](ThePostalSovereignty/README.md) | Postmaster-General Elowen | First Address |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "carapace",
+      "name": "The Carapace Dominion",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheCarapaceDominion/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 025 | [The Carapace Dominion](TheCarapaceDominion/README.md) | High Claw Thalassar | Red Shoal |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "octopus",
+      "name": "The Octopus Parliament",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheOctopusParliament/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 026 | [The Octopus Parliament](TheOctopusParliament/README.md) | Speaker Eightfold | Inkminster |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "fog",
+      "name": "The Fogbound Republic",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheFogboundRepublic/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 027 | [The Fogbound Republic](TheFogboundRepublic/README.md) | First Warden Mirelle | Greyfen |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "borrowed",
+      "name": "The Republic of Borrowed Tomorrows",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheRepublicOfBorrowedTomorrows/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 028 | [The Republic of Borrowed Tomorrows](TheRepublicOfBorrowedTomorrows/README.md) | Chancellor Aevra Voss | Tomorrow's End |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "lichen",
+      "name": "The Lichen Compact",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheLichenCompact/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 029 | [The Lichen Compact](TheLichenCompact/README.md) | Elder Thallia | Symbiosis |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "glass",
+      "name": "The Glass Orchard",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheGlassOrchard/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 030 | [The Glass Orchard](TheGlassOrchard/README.md) | First Gardener Solenne | Sunspire |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "cartographers",
+      "name": "The Cartographers of Nowhere",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheCartographersOfNowhere/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 031 | [The Cartographers of Nowhere](TheCartographersOfNowhere/README.md) | Grand Surveyor Elian Vey | Meridian |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "muisca",
+      "name": "The Muisca Confederation",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheMuiscaConfederation/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 032 | [The Muisca Confederation](TheMuiscaConfederation/README.md) | Zipa Tisquesusa | Bacatá |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "chairs",
+      "name": "The Grand Duchy of Folding Chairs",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheGrandDuchyOfFoldingChairs/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 033 | [The Grand Duchy of Folding Chairs](TheGrandDuchyOfFoldingChairs/README.md) | Grand Duke Stackwell IV | Seatopolis |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "chachapoya",
+      "name": "The Chachapoya",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheChachapoya/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 034 | [The Chachapoya](TheChachapoya/README.md) | Guardian Yana | Kuélap |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "holidays",
+      "name": "The Calendar of Unofficial Holidays",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheCalendarOfUnofficialHolidays/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "| 035 | [The Calendar of Unofficial Holidays](TheCalendarOfUnofficialHolidays/README.md) | Minister Pippa Day | Longweekend |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "qu",
+      "name": "The Qu",
+      "repository": "SolusGo/CoolWackyCivs3",
+      "path": "Wacky3/TheQu/README.md",
+      "inventory_source": {
+        "path": "Wacky3/README.md",
+        "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
+        "roster_excerpt": "**Capital:** Genesis Spire. **Leader:** The First Architect. **Victory focus:** Domination / Science. This brings the pack to 26 registered civilizations. The Qu collect Biomass from enemy military kills and new eras, then spend it in annexed conquests to install Labor, Cognitive, or Brood Forms. The Qu Harvester replaces the Rifleman and specializes in fighting wounded units. The Gene Foundry replaces the Workshop and adds up to 2 base Science as its city grows. Open **Additional Information → Genetic Reconfiguration** to use the ability. [Civilization guide](TheQu/README.md) · [Testing and compatibility](TheQu/TESTING.md)"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "arachnid",
+      "name": "The Arachnid Empire",
+      "repository": "SolusGo/TheFinalWackyCivRepo",
+      "path": "CoolWackyCivs4/Civilizations/ArachnidEmpire/Documentation/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "08e9073608757db49385c7e051ab0a495855c5bb",
+        "roster_excerpt": "Each mod has its own folder and ModBuddy project file. Cool Wacky Civs 4 runs on Brave New World with standalone Community Patch v151. [The Arachnid Empire](CoolWackyCivs4/Civilizations/ArachnidEmpire/Documentation/README.md), [The Scorpion Dominion](CoolWackyCivs4/Civilizations/ScorpionDominion/Documentation/README.md), [Werribee Property Network](CoolWackyCivs4/Civilizations/WerribeePropertyNetwork/Documentation/README.md)."
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "scorpion",
+      "name": "The Scorpion Dominion",
+      "repository": "SolusGo/TheFinalWackyCivRepo",
+      "path": "CoolWackyCivs4/Civilizations/ScorpionDominion/Documentation/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "08e9073608757db49385c7e051ab0a495855c5bb",
+        "roster_excerpt": "Each mod has its own folder and ModBuddy project file. Cool Wacky Civs 4 runs on Brave New World with standalone Community Patch v151. [The Arachnid Empire](CoolWackyCivs4/Civilizations/ArachnidEmpire/Documentation/README.md), [The Scorpion Dominion](CoolWackyCivs4/Civilizations/ScorpionDominion/Documentation/README.md), [Werribee Property Network](CoolWackyCivs4/Civilizations/WerribeePropertyNetwork/Documentation/README.md)."
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "werribee",
+      "name": "Werribee Property Network",
+      "repository": "SolusGo/TheFinalWackyCivRepo",
+      "path": "CoolWackyCivs4/Civilizations/WerribeePropertyNetwork/Documentation/README.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "08e9073608757db49385c7e051ab0a495855c5bb",
+        "roster_excerpt": "Each mod has its own folder and ModBuddy project file. Cool Wacky Civs 4 runs on Brave New World with standalone Community Patch v151. [The Arachnid Empire](CoolWackyCivs4/Civilizations/ArachnidEmpire/Documentation/README.md), [The Scorpion Dominion](CoolWackyCivs4/Civilizations/ScorpionDominion/Documentation/README.md), [Werribee Property Network](CoolWackyCivs4/Civilizations/WerribeePropertyNetwork/Documentation/README.md)."
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    },
+    {
+      "id": "household",
+      "name": "The Sovereign Household of Trent",
+      "repository": "SolusGo/Freehold-of-Una-Court",
+      "path": "docs/civilizations/household.md",
+      "inventory_source": {
+        "path": "README.md",
+        "blob_sha": "9d2d809b5cb995f5e4a0aafabae4119e9d2c0064",
+        "roster_excerpt": "| 🍽️ <a id=\"household\"></a> **[Sovereign Household of Trent](docs/civilizations/household.md)** | Military preservation, defense & growth | **Dinnertime!** recalls eligible units to the Capital, heals them and pauses their active duties through the feast. | **Centrelink** (Bank) · **The Dining Table!** (Granary) | ✓ |"
+      },
+      "review": "pending individual contract review",
+      "coverage": {
+        "UA": "partial",
+        "UU": "unverified",
+        "UB": "unverified"
+      }
+    }
+  ]
+}
