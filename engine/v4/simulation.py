@@ -12,7 +12,7 @@ from .worldgen import world, distance
 from .abilities import (CITY_RULES,HEROES,RESTRICT_FOUND,RESTRICT_KEEP,
     tick,combat_factor,on_capture,on_battle)
 from .economy import step
-from .victories import capital_target, vote_target, domination_eligible, progress
+from .victories import capital_target, vote_target, domination_eligible, progress, cultural_eligible, projected_eta
 
 ROOT=Path(__file__).resolve().parents[2]
 DEFAULT_ROSTER=ROOT/"config/roster87.json"
@@ -39,7 +39,7 @@ class Game:
         validate(roster,cfg)
         self.cfg=cfg;self.seed=seed;self.rng=random.Random(seed);self.turn=0
         self.n=len(roster);self.record=record;self.events=[];self.snapshots=[]
-        self.side,starts,self.citystates=world(self.n,cfg,self.rng)
+        self.side,starts,self.citystates,self.terrain=world(self.n,cfg,self.rng)
         self.civs=[Civ(i,p,self.n,aim=p["preferred"]) for i,p in enumerate(roster)]
         self.cities=[];self.next_unit=0;self.wars={};self.peace={};self.razed={};self.winner=None
         self.influence=[[0.]*len(self.citystates) for c in self.civs]
@@ -67,13 +67,13 @@ class Game:
         candidates=[]
         for _ in range(30):
             x=origin.x+self.rng.randint(-8,8);y=origin.y+self.rng.randint(-8,8)
-            if not 0<=x<self.side or not 0<=y<self.side:continue
+            if not 0<=x<self.side or not 0<=y<self.side or self.terrain[y][x]=="water":continue
             gap=min(math.hypot(x-q.x,y-q.y) for q in self.cities)
             if gap<3 or min(math.hypot(x-a,y-b) for a,b in self.citystates)<3:continue
             candidates.append((gap,x,y))
         if not candidates:return False
         _,x,y=max(candidates)
-        q=City(len(self.cities),c.id,c.id,x,y,self.rng.choice(["plains","grass","hill","coast","marsh","desert","cold","jungle"]),self.rng.uniform(.88,1.12))
+        q=City(len(self.cities),c.id,c.id,x,y,self.terrain[y][x],self.rng.uniform(.88,1.12))
         self.cities.append(q);c.cities.append(q);c.gold-=45
         self.log("settlement",c.name+" founds a city",[c.id]);return True
     def credits(self):
@@ -130,22 +130,22 @@ class Game:
         if self.turn<self.cfg["war_start"] or self.turn%self.cfg["war_interval"]:return
         live=self.live()
         for a in live:
-            if len(self.enemies(a.id))>=2 or a.fatigue>.7 or len(a.army)<2:continue
+            if len(self.enemies(a.id))>=(3 if a.aim=="Domination" else 2) or a.fatigue>.7 or len(a.army)<2:continue
             candidates=[]
             for b in live:
                 if a.id==b.id:continue
                 key=tuple(sorted((a.id,b.id)))
                 if key in self.wars or self.turn<self.peace.get(key,0):continue
                 dist,_,_,_,_=self.fronts(a,b)
-                if dist>max(16,self.side*.30):continue
+                if dist>max(18,self.side*.38):continue
                 ratio=a.power()/max(1,b.power())
                 danger=max(0,b.threat-.7)
-                desire=ratio/(1+dist/18)+danger*2.5
+                desire=ratio/(1+dist/25)+danger*2.5+(.4 if a.aim=="Domination" and b.capital() else 0)
                 if (a.aim=="Domination" and ratio>1.05) or (danger>.12 and ratio>.70):
                     candidates.append((desire,b.id,b))
             if not candidates:continue
             _,_,b=max(candidates,key=lambda x:(x[0],-x[1]))
-            if self.rng.random()>(.42 if a.aim=="Domination" else .20):continue
+            if self.rng.random()>(.65 if a.aim=="Domination" else .17):continue
             key=tuple(sorted((a.id,b.id)))
             self.wars[key]={"attacker":a.id,"defender":b.id,"start":self.turn,"siege":0.,"target":-1}
             self.log("war",a.name+" declares war on "+b.name,[a.id,b.id])
@@ -163,7 +163,9 @@ class Game:
         return lost
     def fight(self):
         if self.turn%5:return
-        for key,w in list(self.wars.items()):
+        committed=set()
+        order=list(self.wars.items());self.rng.shuffle(order)
+        for key,w in order:
             if key not in self.wars:continue
             a,b=self.civs[w["attacker"]],self.civs[w["defender"]]
             if not a.alive or not b.alive:continue
@@ -171,12 +173,13 @@ class Game:
                 self.peace_out(key);continue
             dist,_,_,origin,target=self.fronts(a,b)
             if w["target"]!=target.id:w["siege"]=0.;w["target"]=target.id
-            attackers=sorted((u for u in a.army if self.turn>=u.immobilized_until),key=lambda u:(-u.power(),u.id))[:8]
-            defenders=sorted(b.army,key=lambda u:(u.city!=target.id,-u.power(),u.id))[:8]
-            if not attackers:self.peace_out(key);continue
+            attackers=sorted((u for u in a.army if self.turn>=u.immobilized_until and u.id not in committed),key=lambda u:(-u.power(),u.id))[:self.cfg.get("front_limit",8)]
+            defenders=sorted((u for u in b.army if u.id not in committed),key=lambda u:(u.city!=target.id,-u.power(),u.id))[:self.cfg.get("front_limit",8)]
+            if not attackers:continue
+            committed.update(u.id for u in attackers+defenders)
             for u in attackers:u.city=origin.id
             for u in defenders:u.city=target.id
-            ap=sum(u.power() for u in attackers)*combat_factor(self,a,True)/(1+dist/35)
+            ap=sum(u.power() for u in attackers)*combat_factor(self,a,True)/(1+dist/50)
             dp=(sum(u.power() for u in defenders)+target.population*2+(10 if "walls" in target.buildings else 0))*combat_factor(self,b,False)
             ratio=ap/max(1,dp)
             al=self.damage(a,attackers,min(22,6/max(.25,ratio)))
@@ -184,19 +187,20 @@ class Game:
             dl=self.damage(b,defenders,min(22,6*ratio))
             on_battle(self,a,b,dl);on_battle(self,b,a,al)
             if not b.alive:continue
-            a.fatigue+=.017;b.fatigue+=.012
-            if ratio>1.05:w["siege"]+=min(23,8*(ratio-1)+4)
+            a.fatigue+=.012;b.fatigue+=.012
+            if ratio>1.05:w["siege"]+=min(30,10*(ratio-1)+5+2*sum(u.kind=="siege" for u in attackers))
             else:w["siege"]=max(0,w["siege"]-5)
             if w["siege"]>=target.fort:
                 self.capture(a,b,target);w["siege"]=0.
     def diplomacy(self):
         if self.turn%5:return
         live=self.live()
+        if not live:return
         for c in self.civs:
             self.influence[c.id]=[v*.985 if c.alive else 0. for v in self.influence[c.id]]
         for c in live:
             if c.gold<10:continue
-            budget=min(c.gold*.06,10*c.trait("diplomacy") if c.aim=="Diplomacy" else 2)
+            budget=min(c.gold*.06,22*c.trait("diplomacy") if c.aim=="Diplomacy" else 1.5)
             # Concentrate spending on reachable, contestable states.
             home=c.capital() or c.cities[0]
             def merit(j):
@@ -217,7 +221,7 @@ class Game:
             options=[o for o in live if o.aim=="Diplomacy" and o.id!=c.id and o.id not in self.enemies(c.id)]
             if not options:continue
             o=max(options,key=lambda o:(o.trait("diplomacy")*(o.alliances+1)/(1+o.threat),-o.id))
-            if o.alliances>=2 and o.threat<.85 and c.threat<.7:
+            if o.alliances>=2 and o.id not in self.enemies(c.id) and o.threat<.97:
                 c.votes-=2;o.votes+=2
         self.total_votes=2*(len(live)+len(self.citystates))
     def evaluate(self):
@@ -232,10 +236,14 @@ class Game:
             c.threat=max(p.values())
             c.score=round(c.research*2+c.culture*.3+sum(q.population*3+len(q.buildings)*2 for q in c.cities)+c.power()*.15+c.gold*.03+credits[c.id]*25,2)
             # Periodic adaptive strategic planning, not foreknowledge.
-            if self.turn>300 and self.turn%100==0:
-                best=max(p,key=lambda k:p[k]+(.12 if k==c.profile["preferred"] else 0))
-                if p[best]>p[c.aim]+.22:c.aim=best;self.log("pivot",c.name+" pivots to "+best,[c.id])
-            culture=self.turn>=self.cfg["culture_min_turn"] and p["Culture"]>=1
+            if self.turn%25==0:
+                eta=projected_eta(c,p,self.turn,self.cfg)
+                if self.turn>=self.cfg.get("pivot_min_turn",300) and self.turn%self.cfg.get("pivot_interval",75)==0 and eta:
+                    best=min(eta,key=lambda k:(eta[k]*(.75 if k==c.profile["preferred"] else 1),k))
+                    # Require evidence of progress in the new path and a substantial ETA advantage.
+                    if best!=c.aim and p[best]>=.35 and eta[best]<eta.get(c.aim,1200)*self.cfg.get("pivot_ratio",.65) and (c.aim!=c.profile["preferred"] or p[c.aim]<.25) and not self.at_war(c.id):
+                        c.aim=best;self.log("pivot",c.name+" pivots to "+best,[c.id])
+            culture=self.turn>=self.cfg["culture_min_turn"] and cultural_eligible(c,others,self.cfg)
             domination=domination_eligible(c,others,credits,c.capital() is not None,self.n,self.cfg)
             for method,ok in (("Culture",culture),("Domination",domination)):
                 c.holds[method]=c.holds.get(method,0)+1 if ok else 0
@@ -243,7 +251,7 @@ class Game:
             if c.holds["Domination"]>=self.cfg["domination_hold"]:candidates.append((c,"Domination"))
             if c.research>=self.cfg["science_target"] and c.parts>=self.cfg["science_parts"]:candidates.append((c,"Science"))
             if self.turn>=self.cfg["diplomacy_vote_start"] and (self.turn-self.cfg["diplomacy_vote_start"])%self.cfg["diplomacy_vote_interval"]==0:
-                if c.votes>=vote_target(self.total_votes,self.cfg) and c.alliances>=2:candidates.append((c,"Diplomacy"))
+                if c.research>=self.cfg.get("diplomacy_min_research",0) and c.votes>=vote_target(self.total_votes,self.cfg) and c.alliances>=2:candidates.append((c,"Diplomacy"))
         if candidates:
             c,method=max(candidates,key=lambda x:(x[0].score,-x[0].id,x[1]))
             self.winner={"id":c.id,"name":c.name,"method":method,"turn":self.turn,"qualified":[[a.id,b] for a,b in candidates]}
@@ -253,7 +261,7 @@ class Game:
             "standings":[{"id":c.id,"name":c.name,"collection":c.profile["collection"],"alive":c.alive,"score":c.score if c.alive else 0,
             "cities":len(c.cities),"capitals":credits[c.id],"science":round(c.research,3),"parts":c.parts,"culture":round(c.culture,2),
             "tourism":round(c.tourism,2),"gold":round(c.gold,2),"power":round(c.power(),2),"votes":c.votes,"aim":c.aim,"threat":round(c.threat,3)} for c in self.civs],
-            "wars":[list(k) for k in self.wars],"city_state_owners":self.cs_owners[:]}
+            "wars":[list(k) for k in self.wars],"fronts":[{"attacker":w["attacker"],"defender":w["defender"],"target":w["target"],"siege":w["siege"]} for w in self.wars.values()],"city_state_owners":self.cs_owners[:]}
     def run(self):
         for t in range(self.cfg["max_turn"]+1):
             self.turn=t
@@ -269,8 +277,8 @@ class Game:
             if self.record and (t%self.cfg["snapshot_every"]==0 or self.winner or t==self.cfg["max_turn"]):self.snapshots.append(self.frame())
             if self.winner:break
         self.check()
-        return {"model":"4.0-alpha","seed":self.seed,"settings":self.cfg,"roster":[c.profile for c in self.civs],
-            "world":{"side":self.side,"city_states":self.citystates},"winner":self.winner,"endturn":self.turn,
+        return {"model":"4.1-alpha","seed":self.seed,"settings":self.cfg,"roster":[c.profile for c in self.civs],
+            "world":{"side":self.side,"city_states":self.citystates,"terrain":self.terrain},"winner":self.winner,"endturn":self.turn,
             "final":self.frame(),"snapshots":self.snapshots,"events":self.events,"ability_state":[c.state for c in self.civs],
             "matchups":[[a,b,n] for (a,b),n in sorted(self.matchups.items())]}
     def check(self):

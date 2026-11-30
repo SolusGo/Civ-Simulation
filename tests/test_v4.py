@@ -15,11 +15,16 @@ class V4Tests(unittest.TestCase):
         self.assertEqual({p["ability"] for p in self.roster},set(CITY_RULES))
         self.assertEqual(sum(p["collection"]=="Wacky III" for p in self.roster),26)
     def test_scaling(self):
-        self.assertEqual(capital_target(87,self.cfg),29)
-        self.assertEqual(capital_target(56,self.cfg),23)
+        self.assertEqual(capital_target(87,self.cfg),25)
+        self.assertEqual(capital_target(56,self.cfg),20)
         self.assertLess(capital_target(150,self.cfg),105)
         self.assertEqual(capital_target(2,self.cfg),2)
-        self.assertEqual(vote_target(100,self.cfg),60)
+        self.assertEqual(vote_target(100,self.cfg),48)
+    def test_land_placement(self):
+        g=Game(self.roster,self.cfg,42)
+        self.assertTrue(all(g.terrain[q.y][q.x]!="water" for q in g.cities))
+        self.assertTrue(all(g.terrain[y][x]!="water" for x,y in g.citystates))
+        self.assertTrue(any("water" in row for row in g.terrain))
     def test_determinism(self):
         cfg={**self.cfg,"max_turn":15,"snapshot_every":5}
         self.assertEqual(Game(self.roster[:6],cfg,7).run(),Game(self.roster[:6],cfg,7).run())

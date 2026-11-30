@@ -1,3 +1,7 @@
+## New: v4.1 balance and political atlas
+
+See [v4.1 design and calibration notes](docs/V41_BALANCE.md). The v4.0 release is preserved at commit dbdc51633ab297fa094508fa3b6995aea56c16bf. The replay now includes continental terrain, bounded territorial influence, borders, city/capital labels, siege fronts, zoom, pan and playback.
+
 ## New: Balanced Mega-Simulation v4 alpha
 
 The independent v4 engine supports the current 87-civ roster, scalable victory conditions, city-local economics, formation combat, conditional and stateful ability proxies, replay, Monte Carlo and source discovery. See [v4 instructions and limitations](docs/V4_UPGRADE.md).

@@ -23,9 +23,17 @@ jobs:
           python-version: '3.11'
       - run: python -m compileall -q engine/v4 analytics replay/build_v4_replay.py tools/v4_source_audit.py
       - run: python -m unittest discover -s tests -p 'test_v4.py' -v
-      - run: python -m engine.v4.simulation --seed 20261130087 --max-turn 300
+      - run: python -m engine.v4.simulation --seed 20261130087
       - run: python replay/build_v4_replay.py
+      - name: Campaign summary
+        run: |
+          python - <<'PY'
+          import json, collections
+          r=json.load(open("output/v4/campaign.json"))
+          s=r["final"]["standings"]
+          print("RESULT",json.dumps({"winner":r["winner"],"turn":r["endturn"],"aims":dict(collections.Counter(c["aim"] for c in s if c["alive"])),"alive":sum(c["alive"] for c in s),"events":dict(collections.Counter(e["kind"] for e in r["events"])),"capital_leaders":sorted(s,key=lambda c:-c["capitals"])[:5],"top_scores":sorted(s,key=lambda c:-c["score"])[:10]},ensure_ascii=False))
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: v4-smoke-campaign
+          name: v41-full-campaign
           path: output/v4/

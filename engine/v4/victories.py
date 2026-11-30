@@ -18,9 +18,33 @@ def domination_eligible(civ, others, credits, home, n, cfg):
 
 def progress(civ, others, credits, home, total_votes, cfg):
     ratios = [civ.tourism / max(1, o.culture * .8 + 75) for o in others]
-    culture = min(1., sum(r >= 1 for r in ratios) / max(1, math.ceil(len(ratios)*cfg["culture_influential"])),
+    culture = min(1., sum(min(1.,r) for r in ratios) / max(1, math.ceil(len(ratios)*cfg["culture_influential"])),
                   min((r/cfg["culture_popular"] for r in ratios),default=1))
     return {"Science": min(1.,civ.research/cfg["science_target"])*.84 + min(1.,civ.parts/cfg["science_parts"])*.16,
             "Culture":culture,
             "Domination": min(1., credits.get(civ.id,0)/capital_target(civ.initial_count,cfg)) if home else 0.,
             "Diplomacy":min(1., civ.votes/vote_target(total_votes,cfg))}
+
+def cultural_eligible(civ, others, cfg):
+    ratios=[civ.tourism/max(1,o.culture*.8+75) for o in others]
+    return (civ.research>=cfg.get("culture_min_research",0)
+            and sum(r>=1 for r in ratios)>=math.ceil(len(ratios)*cfg["culture_influential"])
+            and all(r>=cfg["culture_popular"] for r in ratios))
+
+def projected_eta(civ, p, turn, cfg):
+    """Rolling observed progress, not raw completion fractions; no future knowledge."""
+    history=civ.state.setdefault("victory_history",[])
+    history.append((turn,dict(p)))
+    history[:]=[h for h in history if h[0]>=turn-150]
+    if len(history)<2:return {}
+    oldturn,old=history[0]
+    elapsed=max(1,turn-oldturn)
+    eta={}
+    for method,value in p.items():
+        rate=(value-old[method])/elapsed
+        if rate<=0.00005:continue
+        delay=0
+        if method=="Culture":delay=max(0,cfg["culture_min_turn"]-turn)
+        if method=="Diplomacy":delay=max(0,cfg["diplomacy_vote_start"]-turn)
+        eta[method]=max(delay,(1-value)/rate)
+    return eta
