@@ -13,6 +13,7 @@ from .abilities import (CITY_RULES,HEROES,RESTRICT_FOUND,RESTRICT_KEEP,
     tick,combat_factor,on_capture,on_battle)
 from .economy import step
 from .fidelity import formation_power
+from . import fidelity_wave2 as wave2
 from .victories import capital_target, vote_target, domination_eligible, progress, cultural_eligible, projected_eta
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -85,6 +86,8 @@ class Game:
     def capture(self,a,b,q):
         b.cities.remove(q)
         b.state.get("forms",{}).pop(str(q.id),None)
+        q.state={k:v for k,v in q.state.items() if k in ("commissioned","high_pop")}
+        wave2.victory(self,a,q=q)
         q.buildings.discard("courthouse")
         if a.ability in RESTRICT_KEEP:
             q.destroyed=True;q.owner=-1
@@ -284,7 +287,7 @@ class Game:
             if self.record and (t%self.cfg["snapshot_every"]==0 or self.winner or t==self.cfg["max_turn"]):self.snapshots.append(self.frame())
             if self.winner:break
         self.check()
-        return {"model":"4.2-alpha","seed":self.seed,"settings":self.cfg,"roster":[c.profile for c in self.civs],
+        return {"model":"4.3-alpha","seed":self.seed,"settings":self.cfg,"roster":[c.profile for c in self.civs],
             "world":{"side":self.side,"city_states":self.citystates,"terrain":self.terrain},"winner":self.winner,"endturn":self.turn,
             "final":self.frame(),"snapshots":self.snapshots,"events":self.events,"ability_state":[c.state for c in self.civs],
             "matchups":[[a,b,n] for (a,b),n in sorted(self.matchups.items())]}
