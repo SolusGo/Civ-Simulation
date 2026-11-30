@@ -16,8 +16,11 @@ def domination_eligible(civ, others, credits, home, n, cfg):
             and own >= math.ceil(rival * cfg["domination_lead"])
             and civ.power() >= max((o.power() for o in others), default=0))
 
+def tourism_against(civ,other):
+    return civ.tourism+civ.state.get("targeted_tourism",{}).get(str(other.id),0)
+
 def progress(civ, others, credits, home, total_votes, cfg):
-    ratios = [civ.tourism / max(1, o.culture * .8 + 75) for o in others]
+    ratios = [tourism_against(civ,o) / max(1, o.culture * .8 + 75) for o in others]
     culture = min(1., sum(min(1.,r) for r in ratios) / max(1, math.ceil(len(ratios)*cfg["culture_influential"])),
                   min((r/cfg["culture_popular"] for r in ratios),default=1))
     return {"Science": min(1.,civ.research/cfg["science_target"])*.84 + min(1.,civ.parts/cfg["science_parts"])*.16,
@@ -26,7 +29,7 @@ def progress(civ, others, credits, home, total_votes, cfg):
             "Diplomacy":min(1., civ.votes/vote_target(total_votes,cfg))}
 
 def cultural_eligible(civ, others, cfg):
-    ratios=[civ.tourism/max(1,o.culture*.8+75) for o in others]
+    ratios=[tourism_against(civ,o)/max(1,o.culture*.8+75) for o in others]
     return (civ.research>=cfg.get("culture_min_research",0)
             and sum(r>=1 for r in ratios)>=math.ceil(len(ratios)*cfg["culture_influential"])
             and all(r>=cfg["culture_popular"] for r in ratios))
