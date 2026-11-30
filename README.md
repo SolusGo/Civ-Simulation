@@ -1,3 +1,7 @@
+## New: v4.4 — ability contracts wave III
+
+[Current fidelity dashboard](docs/V44_FIDELITY.md): 65 partial source-derived UAs, 22 proxy-only. Adds persistent fleet refits, partner training, Viltrum Scourge, Token resource economy, White Room elites and further contracts. Full CP151 parity and balance remain unverified.
+
 ## New: v4.3 — ability contracts wave 2
 
 [Current 87-civ fidelity dashboard](docs/V43_FIDELITY.md): 55 partial source-derived UAs, 32 proxy-only. Includes local construction events, prayer stages, cat residency, momentum, quietude, and more. Native mechanics remain approximated.
