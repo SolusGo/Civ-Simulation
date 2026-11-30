@@ -1,7 +1,10 @@
 """City-local stocks, queues and opportunity costs."""
 from .abilities import city_yields,on_build,on_growth,RESTRICT_FOUND
+from .fidelity import EXTRA_BUILDINGS,apply_percent
 BUILDINGS={"granary":25,"library":40,"workshop":55,"market":40,"walls":35,"barracks":40,"temple":35,"university":65}
 TECH_GATE={"granary":0,"library":0,"market":10,"walls":5,"barracks":5,"temple":12,"workshop":24,"university":40}
+BUILDINGS.update({"courthouse":60,"harbor":55,"museum":70,"amphitheater":45,"garden":45,"colosseum":45,"armory":65})
+TECH_GATE.update({"courthouse":25,"harbor":24,"museum":70,"amphitheater":20,"garden":25,"colosseum":20,"armory":35})
 def choose(c,q,game):
     priorities={
       "Science":["granary","library","workshop","university","walls","market","barracks","temple"],
@@ -9,13 +12,17 @@ def choose(c,q,game):
       "Domination":["granary","barracks","walls","workshop","market","library","university","temple"],
       "Diplomacy":["granary","market","library","workshop","walls","temple","university","barracks"]}
     if game.at_war(c.id) and len(c.army)<max(3,len(c.cities)*(3 if c.aim=="Domination" else 2)):return "army"
+    for b in EXTRA_BUILDINGS.get(c.ability,[]):
+        if b=="courthouse" and (q.founder==c.id or q.occupation):continue
+        if b=="harbor" and q.terrain!="coast":continue
+        if b not in q.buildings and c.research>=TECH_GATE[b]:return b
     for b in priorities[c.aim]:
         if b not in q.buildings and c.research>=TECH_GATE[b]:return b
     if c.aim=="Science" and c.research>=game.cfg["science_target"] and "workshop" in q.buildings and "university" in q.buildings and c.parts<game.cfg["science_parts"]: return "spaceship"
     if c.aim=="Domination" and len(c.army)<min(48,4+3*len(c.cities)):return "army"
     if c.ability not in RESTRICT_FOUND and len(c.cities)<7 and q.population>=4 and c.gold>=45 and not game.at_war(c.id) and game.turn>=70:
         return "settler"
-    return "army" if len(c.army)<min(24,2+2*len(c.cities)) else "wealth"
+    return "army" if len(c.army)<min(24,2+2*len(c.cities)) else "grow" if c.ability=="fleshborn" else "wealth"
 
 def step(game,c,q):
     if q.occupation>0:q.occupation-=1
@@ -33,13 +40,19 @@ def step(game,c,q):
     city_yields(game,c,q,y)
     y["science"]=raw_science+(y["science"]-raw_science)*.035
     y["culture"]=raw_culture+(y["culture"]-raw_culture)*.18
-    scale=(.65 if q.occupation else 1)*(.8 if q.happiness<0 else 1)
+    apply_percent(game,c,q,y)
+    scale=(.65 if q.occupation else 1)*(.8 if q.happiness<0 and c.ability!="fleshborn" else 1)
     food=max(0,y["food"]-.28*p)*scale
+    if q.queue=="grow":q.queue=""
     q.queue=q.queue or choose(c,q,game)
     if c.ability=="fleshborn":
-        # No conventional production: convert surplus Food into paid orders.
-        split=.45 if p<5 else .8 if game.at_war(c.id) else .65
-        q.production+=food*split/1.25;q.food+=food*(1-split)
+        # Mutually exclusive native growth/project modes; separate modeled food ledger.
+        if p<4 or (p<12 and not game.at_war(c.id) and game.turn%30<8):
+            q.food+=food
+        else:
+            factor=1.15 if q.queue=="army" else 1.30 if q.queue=="settler" else 1.35
+            if q.queue not in ("wealth","grow"):q.production+=food/factor
+            else:q.food+=food
     else:
         q.food+=food;q.production+=y["production"]*scale
     if q.food>=20+7*p and p<30:
@@ -60,5 +73,6 @@ def step(game,c,q):
                 game.add_unit(c,q,kind,15*c.trait("military"))
         elif order=="settler":
             if not game.found(c,q):q.production+=cost*.5
+            elif c.ability=="fleshborn":q.population=max(1,q.population-1)
         elif order=="spaceship":c.parts=min(game.cfg["science_parts"],c.parts+4)
         elif order=="wealth":c.gold+=12
