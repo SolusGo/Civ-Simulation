@@ -165,13 +165,13 @@ def on_capture(game,c,q):
 def tick(game,c):
     k=c.ability;s=c.state;t=game.turn
     if k=="boundless": s["workforce"]=min(80,c.cities[0].population*3)
-    if k=="arachnid":
+    if k=="arachnid" and c.capital():
         mark(c,"spawn",2+min(2,sum("workshop" in q.buildings for q in c.cities)))
         if s.get("evolution",0)>=8 and s.get("evolutions",0)<5:
             s["evolution"]-=8;mark(c,"evolutions")
         cap=3+min(5,s.get("evolutions",0))
         if s["spawn"]>=45 and sum(u.kind=="brood" for u in c.army)<cap:
-            s["spawn"]-=45;game.add_unit(c,c.capital() or c.cities[0],"brood",15)
+            s["spawn"]-=45;game.add_unit(c,c.capital(),"brood",15);mark(c,"broods_spawned")
     if k=="scorpion":
         slots=2+c.era//2+int(any("barracks" in q.buildings for q in c.cities))
         if t%6==0 and c.gold>=120+60*c.era and sum("ascendant" in u.promotions for u in c.army)<slots:
@@ -190,7 +190,7 @@ def tick(game,c):
                 u.city=c.capital().id;u.hp=100;u.immobilized_until=t+(1 if "granary" in c.capital().buildings else 2)
             s["recall_until"]=t+20;mark(c,"recalls");game.log("ability",c.name+" uses Dinnertime!",[c.id])
     if k=="covenant" and t%3==0:
-        c.faith+=10;c.culture+=5*(c.era+1);mark(c,"successful_reviews")
+        c.faith+=10;c.culture+=.9*(c.era+1);mark(c,"successful_reviews")
     if k=="octopus":
         s["resolution"]="Defence" if game.at_war(c.id) else ("Enlightenment" if c.aim=="Science" else "Prosperity")
     if k=="triumph" and t%10==0:s["momentum"]=max(0,s.get("momentum",0)-1)
