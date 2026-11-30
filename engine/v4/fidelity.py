@@ -160,3 +160,45 @@ def possession_terms(k,era,count=1,mastery=0):
     if k=="princedom":return 3*(1 if mastery<6 else 2 if mastery<12 else 3),24,1
     if k=="browser":return 9,0,1
     raise ValueError(k)
+
+def formation_power(c,u,attack,target,opponents,allies):
+    """Scoped promotion proxies; no army-wide bonus for one upgraded unit."""
+    k=c.ability;power=u.power();p=u.promotions
+    if k=="scorpion" and "ascendant" in p:
+        power*=1+.10*int(not attack)+.15*int(attack and "pincers" in p)+.10*int("apex" in p)
+        if "carapace" in p and any(o.kind=="ranged" for o in opponents):power*=1.2
+    if k=="arachnid" and u.kind in ("brood","venom","armoured"):
+        power*=1+.15*int(not attack and u.kind=="armoured")+.10*int("apex" in c.state.get("nodes",[]))
+    if k=="t1" and u.role:
+        roles={x.role for x in allies if x.role}
+        power*=1+.15*int(len(roles)==5)+.10*int(3<=len(roles)<=4)
+        if u.role=="Zeus" and attack:power*=1.15
+        if u.role=="Gumayusi" and attack and any(o.hp<100 for o in opponents):power*=1.15
+    if k=="qu" and u.kind=="infantry" and c.era>=3 and any(o.hp<100 for o in opponents):power*=1.15
+    if not attack:
+        terrain=target.terrain
+        if k=="fog" and terrain=="marsh":power*=1.10
+        if k=="carapace" and terrain=="coast" and u.kind=="infantry":power*=1.20
+        if k in ("chachapoya","muisca") and terrain=="hill":power*=1.15
+        if k=="glass" and terrain=="desert":power*=1.15
+        if k in ("almost","ryukyu","makuria","holidays","borrowed","threshold","octopus") and u.kind=="infantry":power*=1.15
+    return power
+
+def wealthy_tick(game,c):
+    s=c.state;t=game.turn
+    pending=s.setdefault("installments",[])
+    for item in list(pending):
+        donor=game.civs[item["donor"]]
+        if not donor.alive:pending.remove(item);continue
+        if t>=item["next"]:
+            amount=min(donor.gold,math.floor(max(0,donor.state.get("last_gpt",0))*.20))
+            donor.gold-=amount;c.gold+=amount;s["audited_gold"]=s.get("audited_gold",0)+amount
+            item["remaining"]-=1;item["next"]=t+1
+            if not item["remaining"]:pending.remove(item)
+    if t==0 or t%75:return
+    donors=sorted((o for o in game.civs if o.alive and o.id!=c.id),key=lambda o:(-o.gold,o.id))
+    donors=[o for o in donors[:math.ceil(len(donors)/3)] if o.gold>=500 and o.state.get("last_gpt",0)>=10][:2]
+    for donor in donors:
+        amount=math.floor(donor.gold*.05);donor.gold-=amount;c.gold+=amount
+        s["audited_gold"]=s.get("audited_gold",0)+amount
+        pending.append({"donor":donor.id,"remaining":5,"next":t+1})
