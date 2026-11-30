@@ -6,6 +6,7 @@ disabled. Numeric proxy coefficients need empirical calibration.
 """
 from collections import Counter
 from . import fidelity_wave2 as wave2
+from . import fidelity_wave3 as wave3
 from .fidelity import apply_city,qu_biomass,qu_tick,arachnid_tick,possession_terms,wealthy_tick
 
 # Every roster entry has a named controller. These rules model recurring city
@@ -87,7 +88,7 @@ def mark(c,key,amount=1):
 
 def city_yields(game,c,q,y):
     key=c.ability
-    if wave2.city(game,c,q,y) or apply_city(game,c,q,y):
+    if wave3.city(game,c,q,y) or wave2.city(game,c,q,y) or apply_city(game,c,q,y):
         mark(c,"city_activations");return y
     yield_name,amount,condition=CITY_RULES[key]
     if qualifies(game,c,q,condition):
@@ -115,8 +116,6 @@ def combat_factor(game,c,attack):
     k=c.ability;s=c.state;t=game.turn
     f=1.
     if k=="triumph": f+=.02*s.get("momentum",0)
-    if k=="viltrum": f*=.65 if 635<=t<=725 else 1.12
-    if k=="white": f*=.72+min(.50,s.get("adaptation",0)*.012)+.04*c.era
     if k=="urgal" and t%160<32: f*=1.22
     if k=="jin" and 180<t<660: f*=1.15
     if k=="lastcity" and not attack: f*=1.13
@@ -127,7 +126,6 @@ def combat_factor(game,c,attack):
 
 def on_build(game,c,q,building,cost):
     k=c.ability
-    if k=="white": mark(c,"adaptation")
 
 def on_growth(game,c,q):
     wave2.on_growth(game,c,q)
@@ -138,8 +136,6 @@ def on_battle(game,winner,loser,losses):
     if k=="qu": qu_biomass(winner,game.turn,losses)
     if k=="arachnid": mark(winner,"spawn",4*losses);mark(winner,"evolution",losses)
     wave2.victory(game,winner,kills=losses)
-    if k=="white": mark(winner,"adaptation")
-    if loser.ability=="white": mark(loser,"adaptation")
     if loser.ability=="mirror": loser.state["lessons"]=min(5,loser.state.get("lessons",0)+losses)
 
 def on_capture(game,c,q):
@@ -151,6 +147,7 @@ def on_capture(game,c,q):
 def tick(game,c):
     k=c.ability;s=c.state;t=game.turn
     wave2.tick(game,c)
+    wave3.tick(game,c)
     if k=="boundless": s["workforce"]=min(80,c.cities[0].population*3)
     if k=="qu":qu_tick(game,c)
     if k=="arachnid":arachnid_tick(game,c)
