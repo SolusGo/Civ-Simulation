@@ -124,7 +124,7 @@ class Game:
             if not any(q.id==u.city for q in c.cities):u.city=c.cities[0].id
             u.supply=min(1.,u.supply+.035);u.hp=min(100.,u.hp+(1.7 if not self.at_war(c.id) else .45)+(5 if "apex" in u.promotions else 0)+(5 if u.kind=="armoured" and "regeneration" in c.state.get("nodes",[]) else 0))
             if not u.role and u.tier<c.era and c.gold>=12:
-                c.gold-=12;u.tier+=1
+                c.gold-=12;u.tier+=1;u.promotions.discard("wadi_sentinel")
         upkeep=0 if c.ability=="fleshborn" else .025*len(c.army)*(1+c.era*.12)
         if c.gold<upkeep:
             for u in c.army:u.supply=max(.55,u.supply-.04)
@@ -185,8 +185,9 @@ class Game:
             committed.update(u.id for u in attackers+defenders)
             for u in attackers:u.city=origin.id
             for u in defenders:u.city=target.id
-            ap=sum(formation_power(a,u,True,target,defenders,attackers) for u in attackers)*combat_factor(self,a,True)/(1+dist/50)
-            dp=(sum(formation_power(b,u,False,target,attackers,defenders) for u in defenders)+target.population*2+(10 if "walls" in target.buildings else 0))*combat_factor(self,b,False)
+            ap=sum(formation_power(a,u,True,target,defenders,attackers)*wave2.unit_factor(self,a,u,True,target) for u in attackers)*combat_factor(self,a,True)/(1+dist/50)
+            dp=(sum(formation_power(b,u,False,target,attackers,defenders)*wave2.unit_factor(self,b,u,False,target) for u in defenders)+target.population*2+(10 if "walls" in target.buildings else 0))*combat_factor(self,b,False)
+            if b.ability=="children" and self.turn<b.state.get("protection_until",0):dp+=(target.population*2+(10 if "walls" in target.buildings else 0))*.2
             if any(u.role=="Faker" for u in attackers):dp*=.9
             if any(u.role=="Faker" for u in defenders):ap*=.9
             ratio=ap/max(1,dp)
@@ -194,6 +195,8 @@ class Game:
             if not a.alive:continue
             dl=self.damage(b,defenders,min(22,6*ratio))
             on_battle(self,a,b,dl);on_battle(self,b,a,al)
+            if a.ability=="lost":wave2.victory(self,a,kills=dl,q=target)
+            if b.ability=="lost":wave2.victory(self,b,kills=al,q=target)
             if not b.alive:continue
             a.fatigue+=.012;b.fatigue+=.012
             if ratio>1.05:w["siege"]+=min(30,10*(ratio-1)+5+2*sum(u.kind=="siege" for u in attackers))
