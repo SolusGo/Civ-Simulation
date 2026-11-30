@@ -5,6 +5,7 @@ building and terrain rules use city state; unsupported native mechanics stay
 disabled. Numeric proxy coefficients need empirical calibration.
 """
 from collections import Counter
+from . import fidelity_wave2 as wave2
 from .fidelity import apply_city,qu_biomass,qu_tick,arachnid_tick,possession_terms,wealthy_tick
 
 # Every roster entry has a named controller. These rules model recurring city
@@ -86,7 +87,7 @@ def mark(c,key,amount=1):
 
 def city_yields(game,c,q,y):
     key=c.ability
-    if apply_city(game,c,q,y):
+    if wave2.city(game,c,q,y) or apply_city(game,c,q,y):
         mark(c,"city_activations");return y
     yield_name,amount,condition=CITY_RULES[key]
     if qualifies(game,c,q,condition):
@@ -118,7 +119,7 @@ def combat_factor(game,c,attack):
     if k=="white": f*=.72+min(.50,s.get("adaptation",0)*.012)+.04*c.era
     if k=="urgal" and t%160<32: f*=1.22
     if k=="jin" and 180<t<660: f*=1.15
-    if k in {"lastcity","colony"} and not attack: f*=1.13
+    if k=="lastcity" and not attack: f*=1.13
     if k=="summer" and (max(1,t)-1)%51>=39: f*=1.20
     if k=="octopus" and s.get("resolution")=="Defence": f*=1.10
     if k=="mirror" and t<s.get("combat_until",0): f*=1.10
@@ -126,30 +127,17 @@ def combat_factor(game,c,attack):
 
 def on_build(game,c,q,building,cost):
     k=c.ability
-    if k=="werribee": c.gold+=.2*cost;mark(c,"commissions",.2*cost)
-    if k=="drafts":
-        known=c.state.setdefault("classes",[])
-        if building not in known:
-            known.append(building);c.culture+=6;c.gold+=10;mark(c,"first_classes")
     if k=="white": mark(c,"adaptation")
 
 def on_growth(game,c,q):
-    if c.ability=="werribee":
-        high=c.state.setdefault("pop_high",{})
-        key=str(q.id)
-        if q.population>high.get(key,1):
-            high[key]=q.population
-            if game.rng.random()<.35:
-                reward=2*q.population*(1+c.era*.5)
-                c.gold+=reward;mark(c,"sales",reward)
+    wave2.on_growth(game,c,q)
 
 def on_battle(game,winner,loser,losses):
     if losses<=0: return
     k=winner.ability
     if k=="qu": qu_biomass(winner,game.turn,losses)
     if k=="arachnid": mark(winner,"spawn",4*losses);mark(winner,"evolution",losses)
-    if k=="triumph": winner.state["momentum"]=min(10,winner.state.get("momentum",0)+1)
-    if k=="lost": winner.state["curios"]=min(4*len(winner.cities),winner.state.get("curios",0)+losses)
+    wave2.victory(game,winner,kills=losses)
     if k=="white": mark(winner,"adaptation")
     if loser.ability=="white": mark(loser,"adaptation")
     if loser.ability=="mirror": loser.state["lessons"]=min(5,loser.state.get("lessons",0)+losses)
@@ -162,6 +150,7 @@ def on_capture(game,c,q):
 
 def tick(game,c):
     k=c.ability;s=c.state;t=game.turn
+    wave2.tick(game,c)
     if k=="boundless": s["workforce"]=min(80,c.cities[0].population*3)
     if k=="qu":qu_tick(game,c)
     if k=="arachnid":arachnid_tick(game,c)
@@ -187,7 +176,6 @@ def tick(game,c):
     if k=="octopus" and s.get("resolution_era")!=c.era:
         s["resolution_era"]=c.era
         s["resolution"]="Defence" if game.at_war(c.id) else ("Enlightenment" if c.aim=="Science" else "Prosperity")
-    if k=="triumph" and t%10==0:s["momentum"]=max(0,s.get("momentum",0)-1)
     if k=="mirror" and s.get("lessons",0)>=2 and t>=s.get("cooldown",0) and game.at_war(c.id):
         s["lessons"]-=2;s["combat_until"]=t+3;s["cooldown"]=t+10
     if k=="wealthy":wealthy_tick(game,c)

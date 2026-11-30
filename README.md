@@ -1,3 +1,7 @@
+## New: v4.3 — ability contracts wave 2
+
+[Current 87-civ fidelity dashboard](docs/V43_FIDELITY.md): 55 partial source-derived UAs, 32 proxy-only. Includes local construction events, prayer stages, cat residency, momentum, quietude, and more. Native mechanics remain approximated.
+
 ## New: v4.2 Civilization Fidelity (alpha)
 
 [87-civ source and ability coverage dashboard](docs/V42_FIDELITY.md). Source-derived resource, city-yield and combat contracts are replacing legacy generic modifiers. This is a partial strategic port, not native CP151 or full mechanical parity.
