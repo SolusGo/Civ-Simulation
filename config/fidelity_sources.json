@@ -1233,12 +1233,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| Department of Lost Things | Up to four saved Curios per city from nearby genuine combat kills; +1 Culture/+1 Science each | Retrieval Officer: Sight/anti-Barbarian strength. Lost Property Office: +1 Culture/+1 Gold per Curio | [Complete guide](TheDepartmentOfLostThings/README.md) |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "dc657d429ba5a5500a0d2b8caf1cae36c564527f",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/TheDepartmentOfLostThings/README.md",
+      "source_excerpt": "# Department of Lost Things\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![Chief Registrar Nobody in the diplomacy scene](../../docs/artwork/leaders/TheDepartmentOfLostThings.jpg)\n\n**Leader:** Chief Registrar Nobody. **Capital:** Unclaimed. **Focus:** Culture / Science.\nCanonical [Daily Surprise #002](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/002-department-of-lost-things.md), archive blob `c1424144495ea132c5f0b4bde41896f82a73446e`.\n\n## Exact mechanics\n\n**Nothing Is Ever Truly Lost:** a Department combat unit killing an enemy combat unit within three hexes of an owned city recovers one Curio. Each city stores at most four; each Curio adds +1 recurring Culture and +1 recurring Science. The nearest city receives the recovery, with equal distance resolved by lowest native city ID. A full nearest city consumes the kill without moving the reward elsewhere. Ordinary Barbarian combat qualifies under the same combat contract. City attacks, civilian removal, disbands, aborted attacks, nonlethal combat and self-destruction do not qualify. Both attacking and defending Department combat kills qualify; mutual destruction is conservatively excluded.\n\n**Retrieval Officer:** replaces the active CP Spearman. A civilization-specific promotion adds +1 Sight and +15% strength against Barbarian units. Native `BarbarianCombatBonus` checks the actual opposing unit; it is not a generic strength bonus. All other active Spearman scalars, prerequisites, resource needs, art, selection sound, inherited promotions and upgrade route are cloned at activation. The extra promotion survives normal upgrades; it does not spread to the Scarecrow Spearman.\n\n**Lost Property Office:** replaces the active Library and preserves every approved companion effect. Each Curio supplies an additional +1 Culture and +1 Gold while the Office is present in a Department city. At four Curios the combined UA/UB bonus is **+8 Culture, +4 Science and +4 Gold** per city. Rebuilding an Office never creates Curios. Existing CP Library effects remain additional to this example.\n\n## Ledger and ownership assumptions\n\nThe archive leaves detailed eligibility and transfer policy unspecified. This implementation uses actual enemy combat participants and lethal damage, matched across CP151 `CombatResult` and post-resolution `CombatEnded`, plus an absent/dead victim check. It does not infer kills from `UnitPrekill` or the less informative `UnitKilledInCombat` event. Nuclear/collateral victims and unrelated scripted removals without this participant contract do not award. These conservative exclusions avoid inventing combat evidence.\n\nCurios belong to the collecting Department player's record for that city lifetime (coordinates, original founder, founding turn). Capture strips every Department yield controller immediately, while the saved collection pauses. Recapture/liberation to the same Department restores it; another Department player starts its own collection. Razing/deletion removes the lifetime record during bounded reconciliation. Founding explicitly clears old records at those coordinates, including same-turn refounding. No foreign city retains these conditional yields.\n\nEach consumed victim has a persisted owner/full native unit ID/creation-turn marker. Kill deduplication and the updated city count are written together in namespaced player ScriptData, preserving unrelated records. Repeated callbacks or reloads cannot pay twice. Combat participant snapshots are transient within one synchronous native resolution; a fresh context cannot reward an unpaired completion. Only completed observations award, never speculative pending combat.\n\n## Playing the civilization\n\nOpen with a defensible compact settlement pattern and scouting Officers. Fight genuine threats close to cities whose collections are incomplete. Their Sight makes approaches easier to monitor, while Barbarian strength helps clear nearby threats; dragging wars out after the local cap has no additional unique payoff. Do not sacrifice development or units for a fifth Curio that cannot exist.\n\nBuild Offices first in cities with established collections. In the midgame, balance protected expansion with libraries, infrastructure and research specialists. Culture helps reach policies supporting your chosen victory. Curio yields are flat, so large populations and ordinary science multipliers remain essential.\n\nIn the late game, convert the steady economy into laboratories and spacecraft research, or cultural infrastructure and Tourism. Curios themselves do not generate Tourism. Weaknesses are delayed value on peaceful maps, the per-city cap and exposure of incomplete collections to capture. Counterplay is to fight outside the three-hex recovery radius, pillage supporting infrastructure, and interrupt Office ownership.\n\nThe recurring amounts do not scale with game speed. Longer speeds provide more time to use the same unit advantages; no hidden instant Science/Culture reward is added. Like other real building yields, the bonuses follow native modifiers, resistance and settlement rules.\n\n## Integration, presentation and acceptance\n\n`SQL/LOST_{Civilization,Units,Buildings,Text}.sql` registers this human-only civilization. `Lua/LOST_Gameplay.xml` is its single gameplay context; the shared archive lifecycle helper provides exact real/free controller repair. Sixteen binary controllers implement the four Curio layers for UA and Office yields. There is no per-frame map scan or owner-turn global unit scan.\n\nOriginal indigo/scarlet artwork presents Nobody as a headless spectral registrar with floating spectacles and an empty collar. Six independent illustrations provide the leader, emblem, Retrieval Officer, Office, Dawn and Unclaimed capital. Custom gold-rimmed portraits, keyhole-tag alpha/flags and static diplomacy replace the presentation fallbacks; native world models/audio remain inherited. See [the art guide](Art/README.md).\n\nSee [automated and native testing](TESTING.md), the [pack source/timing audit](../docs/ArchivedDailyTesting.md) and the [strategy guide](../docs/strategy/TheDepartmentOfLostThings.md). Combat dispatch, real save serialization, actual payout timing and the native presentation still require Civ V acceptance. No native gameplay pass is claimed. Owner-turn reconciliation is post-economy and governs the next payout; it never retroactively pays collected yields.\n"
     },
     {
       "id": "scarecrow",
@@ -1250,12 +1253,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| Assembly of Scarecrows | Three owned unpillaged Farms: +2 Culture/+1 Production; six add +2 Food | Wicker Sentinel: Sight/native friendly strength. Harvest Bell: +1 Culture and capped Farm Gold | [Complete guide](TheAssemblyOfScarecrows/README.md) |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "821d081cdfbd8c3bfbd9e4d4f7856fd4a2b23264",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/TheAssemblyOfScarecrows/README.md",
+      "source_excerpt": "# Assembly of Scarecrows\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![Old Man Thistle in the diplomacy scene](../../docs/artwork/leaders/TheAssemblyOfScarecrows.jpg)\n\n**Leader:** Old Man Thistle. **Capital:** First Harvest. **Focus:** Culture / Growth.\nCanonical [Daily Surprise #007](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/007-assembly-of-scarecrows.md), archive blob `b9b35f27561316ec1d9852c0a766c33fd256bc01`.\n\n## Exact mechanics\n\n**The Fields Have Eyes** counts owned, unpillaged Farms within three hexes of each owned city. At three Farms that city gains +2 Culture and +1 Production. At six it additionally gains +2 Food. The thresholds are cumulative: six Farms produce **+2 Culture, +1 Production, +2 Food**. No worked-plot condition exists. A Farm may independently support several overlapping cities. Native six-direction breadth-first traversal visits at most 37 distinct plots per city and deduplicates wrapped neighbors. City working-radius changes cannot reduce the specified three-hex radius.\n\n**Wicker Sentinel:** replaces the active CP Spearman and inherits all other scalars, companions, resources, prerequisites, native art/audio and upgrade path. Its unique promotion adds +1 Sight and native `FriendlyLandsModifier=15`. This applies to attack and defense using CP's native combat-location rules. Friendly means own/team territory and qualifying Open Borders, consistent with the Covenant's native-friendly definition; the Ministry intentionally uses its separate own-team-only rule. For melee combat the native generic modifier tests the battle tile, including an attack's target. Ranged descendants use the native ranged branch's own-plot rule. Promotion benefits persist through normal upgrades and remain specific to this unit lineage.\n\n**Harvest Bell:** replaces the active Granary, preserving its complete baseline. It adds +1 permanent Culture, then +1 Gold per three qualifying Farms, capped at +3. The Gold requires the Bell in a Scarecrow-owned city. Its permanent Culture remains part of the building; its conditional Gold does not follow a foreign capture.\n\n| Qualifying Farms | UA Culture / Production / Food | Bell extra Gold |\n| --- | --- | ---: |\n| 0–2 | 0 / 0 / 0 | 0 |\n| 3–5 | 2 / 1 / 0 | 1 |\n| 6–8 | 2 / 1 / 2 | 2 |\n| 9+ | 2 / 1 / 2 | 3 |\n\nPermanent Bell Culture and normal Granary effects are additional to this table. Five binary controllers set exact desired values without stacking copies.\n\n## Strategy and counterplay\n\nScout land that can support six accessible Farms per settlement. An opening Worker and safe settlement sites help reach the first threshold; a third Farm can be more valuable than an otherwise equal tile improvement. The Farms need not be worked for the unique bonus, so citizens can still work strong mines or specialist slots. Do not neglect normal tile yields and growth limits merely to reach a threshold.\n\nIn the midgame, exploit overlap between cities, build Bells, and defend the three-Farm and six-Farm thresholds. Nine Farms maximize Bell Gold, while further Farms add only their normal effects. Food supports population and specialists; Production supports cultural buildings and defenses. Open Borders can extend native friendly territory, but the actual combat location still determines Sentinel strength.\n\nIn the late game, turn population and policies into cultural infrastructure, specialists and Tourism. The ability supplies Culture rather than direct Tourism. Weaknesses include poor agricultural terrain, competing improvement needs and abrupt losses when pillaging drops a city below a threshold. Counterplay is to pillage or take the decisive Farms and force Sentinels to fight on nonfriendly battle tiles.\n\nAmounts and Farm thresholds are identical on Quick, Standard, Epic and Marathon. Native yield modifiers and resistance apply normally; no instant compensation is used.\n\n## Lifecycle, art and testing\n\nFarm construction/replacement, pillaging/repair and ownership changes use source-verified tile callbacks; founding, capture, liberation, buildings, city dirtiness, load and owner-turn reconciliation repair city controllers. Foreign real/free controller copies are stripped. Derived Farm state is recalculated from the map and needs no custom saved currency. Post-economy owner-turn repairs apply to the next payout, with direct callbacks establishing state when delivered earlier.\n\n`SQL/SCARECROW_{Civilization,Units,Buildings,Text}.sql` and `Lua/SCARECROW_Gameplay.xml` integrate one human-only civilization/context. Original green/harvest-gold art gives Thistle a crooked straw body, mismatched button/seed eyes, thistle-covered hat and crow. Six independent illustrations cover leader, emblem, Sentinel, Bell, Dawn and capital, with custom gold-rimmed portraits, bell-and-wheat alpha/flags and static diplomacy. Native world models remain inherited. See [the art guide](Art/README.md).\n\nSee [testing](TESTING.md), [strategy](../docs/strategy/TheAssemblyOfScarecrows.md) and [source/timing evidence](../docs/ArchivedDailyTesting.md). Lua51 mocks and SQL comparisons are available; native farm callbacks, economic payouts, combat previews, upgrades, save reloads and art presentation remain acceptance work. Native gameplay has not been run.\n"
     },
     {
       "id": "makuria",
@@ -1267,12 +1273,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| Kingdom of Makuria | A Walls-class building grants its city +1 Culture/+1 Faith | Nubian Bowman: Sight/+15% defense only. Painted Church: +1 Culture/+1 Science | [Complete guide](TheKingdomOfMakuria/README.md) |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "a1145075dbdf077471f68a1e8a8e7521e4fe8b5f",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/TheKingdomOfMakuria/README.md",
+      "source_excerpt": "# Kingdom of Makuria\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![Merkurios in the diplomacy scene](../../docs/artwork/leaders/TheKingdomOfMakuria.jpg)\n\n**Leader:** Merkurios. **Capital:** Old Dongola. **Focus:** Culture / Religion.\nCanonical [Daily Surprise #013](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/013-kingdom-of-makuria.md), archive blob `c49a73aa75bfa0d674b76b29812f47da51b00872`.\n\n## Mechanics and historical setting\n\nMakuria's Christian Nubian setting, Old Dongola, painted churches and archers supply the historical flavor. This is a simple building-based civilization; it introduces no separate currency, historical event system or religious conversion rules. The archived design is a gameplay abstraction, and the regional city-name roster is flavor rather than a claim that every settlement was governed by Merkurios.\n\n**The Walls of Dongola:** each owned city with a Walls BuildingClass member gains +1 recurring Culture and +1 recurring Faith. Normal Walls, valid unique replacements and free buildings qualify. A Boolean class condition counts once despite multiple members or simultaneous real/free representations. The bonus is local to that city and disappears after its final qualifying building is removed.\n\n**Nubian Bowman:** replaces the active CP Composite Bowman with +1 Sight and +15% defensive Combat Strength. `DefenseMod=15` applies in native melee defense and the non-attacking ranged-strength branch, including defense against ranged attacks. Generic `CombatPercent`, `AttackMod` and friendly-land modifiers remain zero. Offensive ranged attacks receive no unique strength bonus. Range, ranged behavior, cost, Movement, resources, prerequisites and upgrade route remain inherited. Its unique promotion survives ordinary upgrades.\n\n**Painted Church:** replaces the active Temple and adds +1 permanent Culture and +1 permanent Science. All inherited Temple scalar and companion effects remain active, including existing yields, maintenance, requirements and slots. If the parent already has Culture or Science, the addition occurs exactly once even with duplicate source yield records.\n\nA city with Walls and a Painted Church therefore gains **+2 Culture, +1 Faith and +1 Science** in unique base yields. Ordinary Walls/Temple effects remain additional. Real building yield modifiers, resistance and normal native settlement rules still apply.\n\n## Strategy\n\nSettle defensible sites and build Walls as part of a sustainable opening economy. The local Faith and Culture reward protective investment; they do not substitute for growth, workers or research infrastructure. Use Bowmen's extra Sight to choose defensive positions and avoid unsupported offensive trades: the extra strength exists only while defending.\n\nIn the midgame, build Painted Churches and use Faith with the game's ordinary religious system. Combine policies, religious choices and cultural infrastructure according to the map. Bowmen can protect new cities while normal unit upgrades preserve their defensive promotion. A wider network of protected cities gains more flat yields, but expansion costs still matter.\n\nIn the late game, convert accumulated Faith and Culture into the usual religious and cultural tools, then build Tourism and diplomatic access for a cultural victory. The Church's flat Science helps maintain development but does not replace Universities or later research buildings. Counterplay is to deny growth, pressure unfortified new cities and force the Bowmen to attack. Removing the final Walls-class building disables the UA in that city.\n\nThe exact +1/+1 local UA and +1/+1 Church additions do not scale with game speed. There is no instant construction reward or duplicated free-building payout.\n\n## Integration and acceptance\n\n`SQL/MAKURIA_{Civilization,Units,Buildings,Text}.sql` registers human-only Merkurios, city/spy names, leader traits, diplomacy, civilopedia text and overrides. `Lua/MAKURIA_Gameplay.xml` supplies one context and one binary Walls controller carrying both yields. Construction, purchase, sale, capture, liberation, load and bounded owner-turn/dirty reconciliation update the condition. Native class IDs are indexed from the loaded building database, accepting replacements.\n\nOriginal red-ochre/ivory/lapis art portrays Merkurios as a broad, clean-shaven Nubian king with a restrained cross diadem. Six original illustrations cover leader, emblem, Bowman, Church, Dawn and Dongola; custom gold-rimmed portraits, cross-and-walls alpha/flags and static diplomacy replace the fallbacks. The imagery is historically inspired, not a verified likeness or exact costume reconstruction. Native world models remain inherited. See [the art guide](Art/README.md).\n\nSee [testing](TESTING.md), [strategy](../docs/strategy/TheKingdomOfMakuria.md) and [source audit](../docs/ArchivedDailyTesting.md). Native combat defense/ranged previews, actual economic collection, save serialization and original art presentation remain untested in Civ V. Post-economy reconciliation applies to the next payout. Automated mocks are not a native gameplay pass.\n"
     },
     {
       "id": "salt",
@@ -1284,12 +1293,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| The Salt Road Compact | Binary active outgoing land-route condition: +2 Production/+1 Culture per origin city | Dune Escort: Sight/Desert-target attack and Desert defense. Salt Exchange: +1 Food/+1 Gold and conditional +1 Science | [Complete guide](TheSaltRoadCompact/README.md) |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "fc2572cd7a13b7c16997b7028d5268c14521c08e",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/TheSaltRoadCompact/README.md",
+      "source_excerpt": "# The Salt Road Compact\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![First Broker Nahir in the diplomacy scene](../../docs/artwork/leaders/TheSaltRoadCompact.jpg)\n\n**Leader:** First Broker Nahir. **Capital:** White Mile. **Focus:** Science / Diplomacy.\nCanonical [Daily Surprise #016](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/016-the-salt-road-compact.md), archive blob `305486be68f471c292f585f52823d1ac41289444`.\n\n## Exact economy\n\n**The Price of Passage:** a Compact-owned city originating one or more active land trade routes gains +2 recurring Production and +1 recurring Culture. The condition is binary: one route and five routes from that city give the same bonus. Incoming routes, sea routes, mere path crossings, completed circuits and recalled/canceled routes do not qualify. Domestic and international land routes can both qualify.\n\n`Player:GetTradeRoutes()` supplies native nonempty connections belonging to the player's origin owner. The implementation checks `FromID`, `FromCity`, `Domain`, actual city owners, `IsRecalled` and `CircuitsCompleted < CircuitsToComplete`. Native completion is circuit-based; `TurnsLeft` is an estimate and is deliberately not used to expire an otherwise active connection. Recalled routes are excluded immediately upon the next observed reconciliation even if the native Caravan is still traveling home.\n\n**Salt Exchange:** replaces the active Caravansary, preserving all scalars and approved companion data. It adds +1 permanent Food and +1 permanent Gold, then +1 conditional Science when its Compact city satisfies the same outgoing land-route condition. Expiration removes only conditional Science and the UA controller. It never deletes the Exchange or its permanent Food/Gold. Five route-active cities with Exchanges gain **+10 Production, +5 Culture, +5 Science, +5 Food and +5 Gold** in unique base recurring yields.\n\n## Dune Escort and combat proof\n\nThe Horseman replacement inherits every active mounted property, resource requirement, cost, Movement, prerequisite, promotion, selection sound, art and upgrade route. It adds +1 Sight and +15% attack into Desert / +15% defense on Desert. Desert Hills and Desert tiles with Oasis/Flood Plains features qualify.\n\nThe implementation uses native **`UnitPromotions_TerrainModifiers`**, rather than `UnitPromotions_Terrains` (whose ordinary terrain branch can be suppressed by a feature). The pinned CP151 promotion loader and application code use this table without requiring VP balance. Melee attack reads **`pToPlot`**, while melee defense reads **`pInPlot`** and ranged defense reads **`pMyPlot`**. A Horseman's inherited no-terrain-defense property does not suppress this explicit promotion modifier. No temporary generic CombatPercent toggling or attacker-current-plot attack approximation is used.\n\nThe promotion survives the normal melee mounted upgrade lineage. The source's ranged attacking branch reads its own plot for this CP-specific table; arbitrary third-party conversion into a ranged attacker is outside the supported Horseman upgrade path and is not certified to preserve target-based attack semantics. Native ranged defense is supported by the defending-plot branch. Native actual combat previews and resolution remain acceptance tests despite the source proof.\n\n## Strategy and counterplay\n\nEstablish safe land connections early, then spread route origins among productive cities when route economics are otherwise comparable. Stacking every route in the Capital forfeits additional city activations. Build Exchanges to add permanent support and conditional Science. Do not choose an unsafe or unprofitable route solely for these modest flat bonuses.\n\nIn the midgame, guard exposed corridors with Escorts and use Desert target tiles to choose battles. Starting an attack from Desert into Grassland grants no terrain bonus. Conversely, an attack from Grassland into Desert qualifies. Upgrades and route planning remain essential: the ability adds no extra route capacity or diplomatic votes.\n\nIn the late game, convert safer commerce and the Production bonus into research infrastructure, projects and diplomatic resources. Reassign routes as city ownership, diplomacy and hazards change. Weaknesses are vulnerable land corridors, a finite trade capacity and poor value on sea-oriented maps. Counterplay is to plunder land routes, force sea routes and lure Escorts off Desert defensive positions.\n\nFlat unique yields are identical across all four standard speeds. Native route durations, research pacing and general economic modifiers still differ normally.\n\n## Events, fallback art and limits\n\nSource-verified route establishment precedes the original Caravan's `UnitPrekill`; that callback refreshes origins after the connection exists. Route completion fires before native clearing, but its already-completed circuits exclude it immediately. Plunder refresh runs after clearing; returned trade-unit creation supplies another recovery point. City transfer, construction/sale, load, UI dirtiness and bounded owner-turn passes reconcile all city conditions, sharing one route set per owner evaluation.\n\nThere is no universal post-cancel hook in the audited source. Cancellation and arbitrary scripted route changes without another callback wait for UI dirtiness or the next bounded evaluation. UI delivery timing and actual native economic settlement remain unverified. A post-economy owner-turn change affects the next payout, never retroactively changes collected yields.\n\n`SQL/SALT_{Civilization,Units,Buildings,Text}.sql` and `Lua/SALT_Gameplay.xml` provide one human-only civilization/context and two exact binary controllers. Original turquoise/coral/salt-white art portrays Nahir as a confident older merchant matriarch. Six independent illustrations cover leader, emblem, Escort, Exchange, Dawn and White Mile, with custom gold-rimmed portraits, balance-scale alpha/flags and static diplomacy. Native world models remain inherited. See [the art guide](Art/README.md). See [testing](TESTING.md), [strategy](../docs/strategy/TheSaltRoadCompact.md) and [source contracts](../docs/ArchivedDailyTesting.md). No native gameplay pass is claimed.\n"
     },
     {
       "id": "ryukyu",
@@ -1301,12 +1313,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| 021 | [Kingdom of Ryukyu](KingdomOfRyukyu/README.md) | Shō Shin | Shuri |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "a8b586a034147435dacc8ae8084321d6ca1541b4",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/KingdomOfRyukyu/README.md",
+      "source_excerpt": "# Kingdom of Ryukyu\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![Shō Shin in the diplomacy scene](../../docs/artwork/leaders/KingdomOfRyukyu.jpg)\n\nShō Shin leads this human-only civilization from Shuri. Inspired by the historical Ryukyuan kingdom and its East Asian maritime exchange. Shō Shin is a historical ruler. The uniques are gameplay abstractions.\n\n- **The Maritime Kingdom**. Coastal cities gain +1 Gold and +1 Culture with any Harbor-class building.\n- **Ryukyuan Guard** replaces Pikeman. +1 Sight and +15% defense in friendly territory.\n- **Naha Trading Port** replaces Harbor. +2 Gold and +1 Science.\n\nThe replacements inherit the active standalone Community Patch v151 definitions and approved companion effects. The pack includes original emblems, flags, portraits, diplomacy scenes, Dawn illustrations and setup maps. The replacement units and buildings inherit their in-world models. [Art and compilation notes](../docs/DailyExpansion_021_035_Art.md)\n\nNative timing, combat and save acceptance remain outstanding.\n\n[Canonical design](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/021-kingdom-of-ryukyu.md) · [Strategy](../docs/strategy/KingdomOfRyukyu.md) · [Acceptance](TESTING.md)\n"
     },
     {
       "id": "mirror",
@@ -1318,12 +1333,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| 022 | [The Mirrorbound Republic](TheMirrorboundRepublic/README.md) | First Reflector Caelis | Verity |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "da68735fbc32933619a3a9d969a88f9e0fd673cd",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/TheMirrorboundRepublic/README.md",
+      "source_excerpt": "# The Mirrorbound Republic\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![First Reflector Caelis in the diplomacy scene](../../docs/artwork/leaders/TheMirrorboundRepublic.jpg)\n\nFirst Reflector Caelis leads this human-only civilization from Verity. In Verity, failure is studied even when it is painful to remember. Its philosophers record mistakes in glass so reforms can be compared with what came before.\n\n- **Lessons Written in Glass**. Eligible military deaths against foreign major military units grant 1 Lesson, up to 5. Spend 2 for +10% combat for 3 owner-turns or 3 for +10% Capital Science for 5. Each has a 10-owner-turn cooldown.\n- **Reflection Guard** replaces Swordsman. +1 Sight. After surviving hostile melee combat on defense, gains +15% strength on its next attack, expiring by the end of its next owner-turn.\n- **Chamber of Revision** replaces University. +1 Culture and +1 Science, plus +1 Science with at least 3 stored Lessons.\n\nThe replacements inherit the active standalone Community Patch v151 definitions and approved companion effects. The pack includes original emblems, flags, portraits, diplomacy scenes, Dawn illustrations and setup maps. The replacement units and buildings inherit their in-world models. [Art and compilation notes](../docs/DailyExpansion_021_035_Art.md)\n\nDirect combat, verified interceptions and scoped ranged collateral are covered. Native dispatch and attack consumption still require acceptance.\n\n[Canonical design](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/022-the-mirrorbound-republic.md) · [Strategy](../docs/strategy/TheMirrorboundRepublic.md) · [Acceptance](TESTING.md)\n\nDirect military deaths, lethal air interception/sweeps and verified ranged collateral now earn Lessons once. A committed attack consumes Reflection after strength calculation. Death mechanisms outside those verified paths remain excluded. [Hardening evidence](../docs/DailyExpansion_HardeningReport.md)\n"
     },
     {
       "id": "kites",
@@ -1335,12 +1353,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| 023 | [Kingdom of a Thousand Kites](KingdomOfAThousandKites/README.md) | Sky-King Aeral | Windspire |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "75a09daa43cb863a41acd33f53be65bb7208e1d0",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/KingdomOfAThousandKites/README.md",
+      "source_excerpt": "# Kingdom of a Thousand Kites\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![Sky-King Aeral in the diplomacy scene](../../docs/artwork/leaders/KingdomOfAThousandKites.jpg)\n\nSky-King Aeral leads this human-only civilization from Windspire. Aeral's cities host great kite festivals on open plains. Windrunners read the banners overhead as easily as they read the land.\n\n- **Children of the Open Sky**. Cities founded on Plains or Grassland gain +1 Production. Three adjacent plots of those underlying terrains grant +1 Culture.\n- **Windrunner** replaces Horseman. +1 Movement and +10% strength when attacking units on Plains or Grassland.\n- **Kite Pavilion** replaces Amphitheater. +1 Culture and +1 Gold in cities founded on Plains or Grassland.\n\nThe replacements inherit the active standalone Community Patch v151 definitions and approved companion effects. The pack includes original emblems, flags, portraits, diplomacy scenes, Dawn illustrations and setup maps. The replacement units and buildings inherit their in-world models. [Art and compilation notes](../docs/DailyExpansion_021_035_Art.md)\n\nNative timing, combat and save acceptance remain outstanding.\n\n[Canonical design](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/023-kingdom-of-a-thousand-kites.md) · [Strategy](../docs/strategy/KingdomOfAThousandKites.md) · [Acceptance](TESTING.md)\n"
     },
     {
       "id": "postal",
@@ -1352,12 +1373,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| 024 | [The Postal Sovereignty](ThePostalSovereignty/README.md) | Postmaster-General Elowen | First Address |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "bfd4e8f4bbc2208979f3fc802655d5f4d540fc92",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/ThePostalSovereignty/README.md",
+      "source_excerpt": "# The Postal Sovereignty\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![Postmaster-General Elowen in the diplomacy scene](../../docs/artwork/leaders/ThePostalSovereignty.jpg)\n\nPostmaster-General Elowen leads this human-only civilization from First Address. Elowen presides over a nation where delivery stops for no one. Each settlement eventually joins a network of ledgers, couriers and sorting halls.\n\n- **The Unbroken Correspondence**. Each city with a Central Post Office gains +1 Science and +1 Culture per three participating cities, capped at +2 Culture.\n- **Royal Courier** replaces Scout. +1 base Movement. Gains another +1 Movement when beginning the turn in friendly territory, for use while qualifying.\n- **Central Post Office** replaces Market. +1 Gold and +1 Science.\n\nThe replacements inherit the active standalone Community Patch v151 definitions and approved companion effects. The pack includes original emblems, flags, portraits, diplomacy scenes, Dawn illustrations and setup maps. The replacement units and buildings inherit their in-world models. [Art and compilation notes](../docs/DailyExpansion_021_035_Art.md)\n\nMovement is sampled at the post-economy PlayerDoTurn hook, then deducted on leaving friendly land. Native spend order and Open Borders changes need acceptance.\n\n[Canonical design](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/024-the-postal-sovereignty.md) · [Strategy](../docs/strategy/ThePostalSovereignty.md) · [Acceptance](TESTING.md)\n\nThe temporary point is removed from the native movement store on embarkation, exit and conversion. Open Borders changes refresh tracked Couriers. Same-turn reentry does not reissue the point. [Hardening evidence](../docs/DailyExpansion_HardeningReport.md)\n"
     },
     {
       "id": "carapace",
@@ -1369,12 +1393,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| 025 | [The Carapace Dominion](TheCarapaceDominion/README.md) | High Claw Thalassar | Red Shoal |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "c97e474a29fb85b3e1c2990a71613a8e6d0fd7b0",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/TheCarapaceDominion/README.md",
+      "source_excerpt": "# The Carapace Dominion\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![High Claw Thalassar in the diplomacy scene](../../docs/artwork/leaders/TheCarapaceDominion.jpg)\n\nHigh Claw Thalassar leads this human-only civilization from Red Shoal. Intelligent crabs build low coastal fortresses on the edge of the sea. Thalassar considers the shore their first and best line of defense.\n\n- **The Unbroken Shore**. Coastal cities gain +1 Production and an additional +1 Science with any Walls-class building.\n- **Shellbreaker** replaces Swordsman. +20% defense on passable coastal land adjacent to water. This ability survives upgrades.\n- **Tidal Bastion** replaces Walls. +1 Production and +1 Gold in coastal cities.\n\nThe replacements inherit the active standalone Community Patch v151 definitions and approved companion effects. The pack includes original emblems, flags, portraits, diplomacy scenes, Dawn illustrations and setup maps. The replacement units and buildings inherit their in-world models. [Art and compilation notes](../docs/DailyExpansion_021_035_Art.md)\n\nNative combat previews may lag a script-only plot mutation until state is repaired at BattleStarted.\n\n[Canonical design](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/025-the-carapace-dominion.md) · [Strategy](../docs/strategy/TheCarapaceDominion.md) · [Acceptance](TESTING.md)\n\nThe defense-only check refreshes after position, feature and ownership changes, and before native damage calculation. Compare preview separately from resolved combat. [Hardening evidence](../docs/DailyExpansion_HardeningReport.md)\n"
     },
     {
       "id": "octopus",
@@ -1406,12 +1433,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| 027 | [The Fogbound Republic](TheFogboundRepublic/README.md) | First Warden Mirelle | Greyfen |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "fabe21ccc5bf084f3078c8bcc9ac165792aa706b",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/TheFogboundRepublic/README.md",
+      "source_excerpt": "# The Fogbound Republic\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![First Warden Mirelle in the diplomacy scene](../../docs/artwork/leaders/TheFogboundRepublic.jpg)\n\nFirst Warden Mirelle leads this human-only civilization from Greyfen. Greyfen's watchtowers and raised paths thread through the mist. Mirelle guards their hidden approaches and studies the wetland ecology.\n\n- **The Living Mist**. +1 Science per worked, unpillaged Marsh, capped at +4 per city. +1 Culture with two owned Marsh plots within three hexes. Military units gain +10% defense on Marsh.\n- **Fen Stalker** replaces Scout. +1 Sight, double Marsh movement and +15% additional defense on Marsh. Unique properties persist through upgrades.\n- **Marsh Conservatory** replaces Library. +1 Science. At least two owned Marsh plots within three hexes give +1 Food; at least four give another +1 Science.\n\nThe replacements inherit the active standalone Community Patch v151 definitions and approved companion effects. The pack includes original emblems, flags, portraits, diplomacy scenes, Dawn illustrations and setup maps. The replacement units and buildings inherit their in-world models. [Art and compilation notes](../docs/DailyExpansion_021_035_Art.md)\n\nNative timing, combat and save acceptance remain outstanding.\n\n[Canonical design](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/027-the-fogbound-republic.md) · [Strategy](../docs/strategy/TheFogboundRepublic.md) · [Acceptance](TESTING.md)\n"
     },
     {
       "id": "borrowed",
@@ -1443,12 +1473,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| 029 | [The Lichen Compact](TheLichenCompact/README.md) | Elder Thallia | Symbiosis |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "fd3ebc4ecf764f1e0e5aecb9e878bea91842176c",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/TheLichenCompact/README.md",
+      "source_excerpt": "# The Lichen Compact\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![Elder Thallia in the diplomacy scene](../../docs/artwork/leaders/TheLichenCompact.jpg)\n\nElder Thallia leads this human-only civilization from Symbiosis. Thallia's settlements survive the long cold by treating mutual dependence as a strength. Lichen symbiosis informs their horticulture and civic life.\n\n- **The Art of Endurance**. +1 Food per worked Tundra (up to +4) and +1 Science per worked Snow (up to +3) per city. +1 Culture in cities founded on Tundra or Snow.\n- **Stonewalker** replaces Scout. +1 Sight and double movement on Tundra and Snow. The unique bonuses persist through upgrades.\n- **Symbiotic Garden** replaces Granary. +1 Food; +1 Science with three owned cold plots within three hexes and +1 Culture with six.\n\nThe replacements inherit the active standalone Community Patch v151 definitions and approved companion effects. The pack includes original emblems, flags, portraits, diplomacy scenes, Dawn illustrations and setup maps. The replacement units and buildings inherit their in-world models. [Art and compilation notes](../docs/DailyExpansion_021_035_Art.md)\n\nNative timing, combat and save acceptance remain outstanding.\n\n[Canonical design](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/029-the-lichen-compact.md) · [Strategy](../docs/strategy/TheLichenCompact.md) · [Acceptance](TESTING.md)\n"
     },
     {
       "id": "glass",
@@ -1460,12 +1493,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| 030 | [The Glass Orchard](TheGlassOrchard/README.md) | First Gardener Solenne | Sunspire |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "e20961fe764cfdc2acef595c80cd820d0d894881",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/TheGlassOrchard/README.md",
+      "source_excerpt": "# The Glass Orchard\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![First Gardener Solenne in the diplomacy scene](../../docs/artwork/leaders/TheGlassOrchard.jpg)\n\nFirst Gardener Solenne leads this human-only civilization from Sunspire. Solenne's glasshouses shade orchards from the desert heat while gathering light. Glasswardens protect the workers and the carefully tended soil.\n\n- **Harvest the Sun**. +1 Food per worked, unpillaged Desert, capped at +4. Desert-founded cities gain +1 Science. While at peace with every living major, working three Desert plots adds +2 Gold.\n- **Glasswarden** replaces Spearman. +1 Sight and +15% defense on Desert. Unique bonuses persist through upgrades.\n- **Solar Conservatory** replaces Garden. +1 Food and +1 Science per two worked Desert tiles, capped at +2 Science. +1 Culture if founded on Desert. No freshwater requirement.\n\nThe replacements inherit the active standalone Community Patch v151 definitions and approved companion effects. The pack includes original emblems, flags, portraits, diplomacy scenes, Dawn illustrations and setup maps. The replacement units and buildings inherit their in-world models. [Art and compilation notes](../docs/DailyExpansion_021_035_Art.md)\n\nNative timing, combat and save acceptance remain outstanding.\n\n[Canonical design](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/030-the-glass-orchard.md) · [Strategy](../docs/strategy/TheGlassOrchard.md) · [Acceptance](TESTING.md)\n"
     },
     {
       "id": "cartographers",
@@ -1477,12 +1513,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| 031 | [The Cartographers of Nowhere](TheCartographersOfNowhere/README.md) | Grand Surveyor Elian Vey | Meridian |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "f73d5b45b7fb81ba00dabb0367bbba3946c06748",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/TheCartographersOfNowhere/README.md",
+      "source_excerpt": "# The Cartographers of Nowhere\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![Grand Surveyor Elian Vey in the diplomacy scene](../../docs/artwork/leaders/TheCartographersOfNowhere.jpg)\n\nGrand Surveyor Elian Vey leads this human-only civilization from Meridian. Meridian's surveyors record what exists beyond the map's edge. Elian Vey keeps a space on every map for discoveries yet to come.\n\n- **The Unfinished Atlas**. Every ten previously unseen land plots discovered by your units give 15 Science and 10 Culture at Standard speed, ten rewards per era. Unspent progress carries forward. City-only discoveries are unavailable because their source cannot be verified.\n- **Pathfinder** replaces Scout. +1 Sight and ignores terrain movement costs subject to ordinary movement restrictions. Unique bonuses persist through upgrades.\n- **Atlas House** replaces Library. +1 Science. +1 Culture after revealing 100 land plots and +1 Gold after revealing 200, from any source.\n\nThe replacements inherit the active standalone Community Patch v151 definitions and approved companion effects. The pack includes original emblems, flags, portraits, diplomacy scenes, Dawn illustrations and setup maps. The replacement units and buildings inherit their in-world models. [Art and compilation notes](../docs/DailyExpansion_021_035_Art.md)\n\nTileRevealed carries explicit unit provenance only. The ability credits verified in-session own-unit discoveries. City-only and pre-context starting reveals cannot be distinguished from external reveals and are excluded.\n\n[Canonical design](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/031-the-cartographers-of-nowhere.md) · [Strategy](../docs/strategy/TheCartographersOfNowhere.md) · [Acceptance](TESTING.md)\n\nA unit claim is saved during its sight callback and paid at a safe settlement boundary. City-only and starting-map provenance remain unavailable. Atlas House independently counts all land reveals. [Hardening evidence](../docs/DailyExpansion_HardeningReport.md)\n"
     },
     {
       "id": "muisca",
@@ -1494,12 +1533,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| 032 | [The Muisca Confederation](TheMuiscaConfederation/README.md) | Zipa Tisquesusa | Bacatá |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "5e3ffee0a2155a4f8a9d8ddf8019ce1b70957070",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/TheMuiscaConfederation/README.md",
+      "source_excerpt": "# The Muisca Confederation\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![Zipa Tisquesusa in the diplomacy scene](../../docs/artwork/leaders/TheMuiscaConfederation.jpg)\n\nZipa Tisquesusa leads this human-only civilization from Bacatá. Inspired by the Muisca network of highland chiefdoms in present-day Colombia and by its salt trade, metalworking and sacred lakes. The uniques are fictionalized gameplay abstractions.\n\n- **The Sacred Exchange**. Working an owned, improved, unpillaged Gold or Silver tile grants +2 Faith and +1 Culture. Owning an actual Lake tile within three hexes grants +1 Gold. Each bonus is binary.\n- **Guecha Warrior** replaces Spearman. +1 Sight and +15% defense on Hills. Both unique bonuses persist through upgrades.\n- **Salt Exchange** replaces Market. +1 Faith. +1 Gold per worked, owned, unpillaged Mine, capped at +2.\n\nThe replacements inherit the active standalone Community Patch v151 definitions and approved companion effects. The pack includes original emblems, flags, portraits, diplomacy scenes, Dawn illustrations and setup maps. The replacement units and buildings inherit their in-world models. [Art and compilation notes](../docs/DailyExpansion_021_035_Art.md)\n\nNative timing, combat and save acceptance remain outstanding.\n\n[Canonical design](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/032-the-muisca-confederation.md) · [Strategy](../docs/strategy/TheMuiscaConfederation.md) · [Acceptance](TESTING.md)\n"
     },
     {
       "id": "chairs",
@@ -1511,12 +1553,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| 033 | [The Grand Duchy of Folding Chairs](TheGrandDuchyOfFoldingChairs/README.md) | Grand Duke Stackwell IV | Seatopolis |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "3faac58ffa4af3f98d4721d1a1008d495b510614",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/TheGrandDuchyOfFoldingChairs/README.md",
+      "source_excerpt": "# The Grand Duchy of Folding Chairs\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![Grand Duke Stackwell IV in the diplomacy scene](../../docs/artwork/leaders/TheGrandDuchyOfFoldingChairs.jpg)\n\nGrand Duke Stackwell IV leads this human-only civilization from Seatopolis. A carpenter ended a succession dispute by offering every citizen a portable throne. Stackwell IV still asks visiting diplomats to take a seat.\n\n- **The Right to Remain Seated**. A living, unembarked land combat unit garrisoned on its city's center grants +2 Culture and +1 Production. A city can receive the bonus once.\n- **Chair Marshal** replaces Spearman. +1 Sight and the installed Community Patch Cover I promotion. Both inherit through normal upgrades.\n- **Grand Assembly Hall** replaces Walls. +1 Culture and +1 Gold when an eligible land garrison is present.\n\nThe replacements inherit the active standalone Community Patch v151 definitions and approved companion effects. The pack includes original emblems, flags, portraits, diplomacy scenes, Dawn illustrations and setup maps. The replacement units and buildings inherit their in-world models. [Art and compilation notes](../docs/DailyExpansion_021_035_Art.md)\n\nNative timing, combat and save acceptance remain outstanding.\n\n[Canonical design](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/033-the-grand-duchy-of-folding-chairs.md) · [Strategy](../docs/strategy/TheGrandDuchyOfFoldingChairs.md) · [Acceptance](TESTING.md)\n"
     },
     {
       "id": "chachapoya",
@@ -1528,12 +1573,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| 034 | [The Chachapoya](TheChachapoya/README.md) | Guardian Yana | Kuélap |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "1e379c675fa92468ee5d94f441ddeceb6dfdc595",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/TheChachapoya/README.md",
+      "source_excerpt": "# The Chachapoya\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![Guardian Yana in the diplomacy scene](../../docs/artwork/leaders/TheChachapoya.jpg)\n\nGuardian Yana leads this human-only civilization from Kuélap. Inspired by the Chachapoya peoples of the cloud forests in northern Peru and their stone settlements. Guardian Yana is a fictional representative leader of these varied communities.\n\n- **Cities Above the Clouds**. +1 Culture in cities founded on Hills. Independently, +1 Science in cities with a Walls-class building.\n- **Cloud Sentinel** replaces Composite Bowman. +1 Sight and +15% defense on Hills. No bonus to ranged attacks. Unique properties persist on upgrades.\n- **Cloud Terrace** replaces Granary. +1 Food. +1 Production in Hill-founded cities.\n\nThe replacements inherit the active standalone Community Patch v151 definitions and approved companion effects. The pack includes original emblems, flags, portraits, diplomacy scenes, Dawn illustrations and setup maps. The replacement units and buildings inherit their in-world models. [Art and compilation notes](../docs/DailyExpansion_021_035_Art.md)\n\nThe Cloud Sentinel's melee-only modifier is scoped around native resolution, so pre-battle previews may omit it.\n\n[Canonical design](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/034-the-chachapoya.md) · [Strategy](../docs/strategy/TheChachapoya.md) · [Acceptance](TESTING.md)\n\nThe Hill effect exists only during incoming melee calculation. Combat completion and the native end-of-update fallback clear it, including after an abort. Preview may omit it. [Hardening evidence](../docs/DailyExpansion_HardeningReport.md)\n"
     },
     {
       "id": "holidays",
@@ -1545,12 +1593,15 @@
         "blob_sha": "43dd3a5e3c942cbea09aab19fbf96f91ee6b7d58",
         "roster_excerpt": "| 035 | [The Calendar of Unofficial Holidays](TheCalendarOfUnofficialHolidays/README.md) | Minister Pippa Day | Longweekend |"
       },
-      "review": "pending individual contract review",
+      "review": "individual documentation retrieved; native code not audited",
       "coverage": {
         "UA": "partial",
         "UU": "unverified",
         "UB": "unverified"
-      }
+      },
+      "blob_sha": "f633bc26f0194d7de0623dee3bebd293830cfe2d",
+      "source_url": "https://github.com/SolusGo/CoolWackyCivs3/blob/main/Wacky3/TheCalendarOfUnofficialHolidays/README.md",
+      "source_excerpt": "# The Calendar of Unofficial Holidays\n\n[Civilization gallery](../../docs/Civilizations.md)\n\n![Minister Pippa Day in the diplomacy scene](../../docs/artwork/leaders/TheCalendarOfUnofficialHolidays.jpg)\n\nMinister Pippa Day leads this human-only civilization from Longweekend. Pippa Day's parliament resolves municipal disagreements by declaring commemorative days. Workshops and markets put the celebrations to use.\n\n- **A Reason to Celebrate**. +2 Production and +1 Science in a city while its We Love the King Day counter is active. Does not trigger or extend celebrations.\n- **Parade Marshal** replaces Pikeman. +1 Sight and +15% defense in friendly territory. Both persist through normal upgrades.\n- **Holiday Office** replaces Colosseum. +1 Culture and +2 Gold while We Love the King Day is active. Retains the normal Colosseum effects.\n\nThe replacements inherit the active standalone Community Patch v151 definitions and approved companion effects. The pack includes original emblems, flags, portraits, diplomacy scenes, Dawn illustrations and setup maps. The replacement units and buildings inherit their in-world models. [Art and compilation notes](../docs/DailyExpansion_021_035_Art.md)\n\nNative production uses the counter before the city countdown step. Treasury and research use the state later in the same turn. One-turn boundary behavior requires native measurement.\n\n[Canonical design](https://github.com/SolusGo/Weekly-civs/blob/main/Civilizations/035-the-calendar-of-unofficial-holidays.md) · [Strategy](../docs/strategy/TheCalendarOfUnofficialHolidays.md) · [Acceptance](TESTING.md)\n\nCP production runs before the city's countdown. Treasury and research use the later value. Automated tests cover the first and last tick, extension, and simultaneous cities without adding compensation. [Hardening evidence](../docs/DailyExpansion_HardeningReport.md)\n"
     },
     {
       "id": "qu",
