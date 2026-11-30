@@ -18,6 +18,7 @@ def choose(c,q,game):
     for b in EXTRA_BUILDINGS.get(c.ability,[])+wave2.EXTRA.get(c.ability,[]):
         if b=="courthouse" and (q.founder==c.id or q.occupation):continue
         if b=="harbor" and q.terrain!="coast":continue
+        if b=="watermill":continue # river map unavailable: do not grant a free unrestricted Cistern
         if b not in q.buildings and c.research>=TECH_GATE[b]:return b
     for b in priorities[c.aim]:
         if b not in q.buildings and c.research>=TECH_GATE[b]:return b
@@ -80,7 +81,8 @@ def step(game,c,q):
         elif order=="army":
             if len(c.army)<max(3,min(48,2+3*len(c.cities))):
                 kind=game.rng.choices(["infantry","ranged","siege"],weights=[5,3,3 if c.aim=="Domination" else 1])[0]
-                game.add_unit(c,q,kind,15*c.trait("military"))
+                u=game.add_unit(c,q,kind,15*c.trait("military"))
+                wave2.tag_unit(c,u)
         elif order=="settler":
             if not game.found(c,q):q.production+=cost*.5
             elif c.ability=="fleshborn":q.population=max(1,q.population-1)
