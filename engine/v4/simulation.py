@@ -14,6 +14,7 @@ from .abilities import (CITY_RULES,HEROES,RESTRICT_FOUND,RESTRICT_KEEP,
 from .economy import step
 from .fidelity import formation_power
 from . import fidelity_wave2 as wave2
+from . import fidelity_wave3 as wave3
 from .victories import capital_target, vote_target, domination_eligible, progress, cultural_eligible, projected_eta
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -60,6 +61,7 @@ class Game:
         if self.record:self.events.append(dict(turn=self.turn,kind=kind,text=message,ids=list(ids)))
     def add_unit(self,c,q,kind,strength,role=""):
         u=Formation(self.next_unit,c.id,q.id,kind,strength,role=role,tier=c.era if not role else 0)
+        wave3.init_unit(c,u)
         self.next_unit+=1;c.army.append(u);return u
     def live(self):return [c for c in self.civs if c.alive]
     def enemies(self,i):return sorted(k[1] if k[0]==i else k[0] for k in self.wars if i in k)
@@ -86,7 +88,7 @@ class Game:
     def capture(self,a,b,q):
         b.cities.remove(q)
         b.state.get("forms",{}).pop(str(q.id),None)
-        q.state={k:v for k,v in q.state.items() if k in ("commissioned","high_pop")}
+        q.state={k:v for k,v in q.state.items() if k in ("commissioned","high_pop","academy_pop_paid")}
         wave2.victory(self,a,q=q)
         q.buildings.discard("courthouse")
         if a.ability in RESTRICT_KEEP:
@@ -96,6 +98,7 @@ class Game:
             q.owner=a.id;q.occupation=20;q.fort=60;q.population=max(1,q.population-1);q.queue=""
             a.cities.append(q)
         on_capture(self,a,q)
+        wave3.on_capture(self,a,q,b.id)
         self.log("capture",a.name+(" razes " if q.destroyed else " captures ")+b.name+(" founding capital" if q.capital else " city"),[a.id,b.id])
         self.matchups[(a.id,b.id)]+=1
         if not b.cities:self.eliminate(b)
@@ -123,7 +126,8 @@ class Game:
         for u in c.army:
             if not any(q.id==u.city for q in c.cities):u.city=c.cities[0].id
             u.supply=min(1.,u.supply+.035);u.hp=min(100.,u.hp+(1.7 if not self.at_war(c.id) else .45)+(5 if "apex" in u.promotions else 0)+(5 if u.kind=="armoured" and "regeneration" in c.state.get("nodes",[]) else 0))
-            if not u.role and u.tier<c.era and c.gold>=12:
+            if c.ability=="indigo" and wave3.rank(u)==2 and u.hp<100:u.hp=min(100,u.hp+5)
+            if not u.role and u.kind not in wave3.HULLS and u.tier<c.era and c.gold>=12:
                 c.gold-=12;u.tier+=1;u.promotions.discard("wadi_sentinel")
         upkeep=0 if c.ability=="fleshborn" else .025*len(c.army)*(1+c.era*.12)
         if c.gold<upkeep:
@@ -154,6 +158,7 @@ class Game:
             if self.rng.random()>(.65 if a.aim=="Domination" else .17):continue
             key=tuple(sorted((a.id,b.id)))
             self.wars[key]={"attacker":a.id,"defender":b.id,"start":self.turn,"siege":0.,"target":-1}
+            if a.ability=="jetstar":a.gold*=.95;a.state["delayed_departure_until"]=self.turn+5
             self.log("war",a.name+" declares war on "+b.name,[a.id,b.id])
     def peace_out(self,key):
         self.wars.pop(key,None);self.peace[key]=self.turn+self.cfg["war_cooldown"]
@@ -185,8 +190,9 @@ class Game:
             committed.update(u.id for u in attackers+defenders)
             for u in attackers:u.city=origin.id
             for u in defenders:u.city=target.id
-            ap=sum(formation_power(a,u,True,target,defenders,attackers)*wave2.unit_factor(self,a,u,True,target) for u in attackers)*combat_factor(self,a,True)/(1+dist/50)
-            dp=(sum(formation_power(b,u,False,target,attackers,defenders)*wave2.unit_factor(self,b,u,False,target) for u in defenders)+target.population*2+(10 if "walls" in target.buildings else 0))*combat_factor(self,b,False)
+            ap=sum(formation_power(a,u,True,target,defenders,attackers)*wave2.unit_factor(self,a,u,True,target)*wave3.unit_factor(self,a,u,True,target,defenders) for u in attackers)*combat_factor(self,a,True)/(1+dist/50)
+            dp=(sum(formation_power(b,u,False,target,attackers,defenders)*wave2.unit_factor(self,b,u,False,target)*wave3.unit_factor(self,b,u,False,target,attackers) for u in defenders)+target.population*2+(10 if "walls" in target.buildings else 0))*combat_factor(self,b,False)
+            if b.ability=="white":dp+=(target.population*2+(10 if "walls" in target.buildings else 0))*(.0025*(target.state.get("defense_stacks",0)+b.state.get("foreign_city_losses",0)))
             if b.ability=="children" and self.turn<b.state.get("protection_until",0):dp+=(target.population*2+(10 if "walls" in target.buildings else 0))*.2
             if any(u.role=="Faker" for u in attackers):dp*=.9
             if any(u.role=="Faker" for u in defenders):ap*=.9
@@ -195,6 +201,8 @@ class Game:
             if not a.alive:continue
             dl=self.damage(b,defenders,min(22,6*ratio))
             on_battle(self,a,b,dl);on_battle(self,b,a,al)
+            wave3.after_battle(self,a,attackers,defenders,[u for u in defenders if u.hp<=0],True)
+            wave3.after_battle(self,b,defenders,attackers,[u for u in attackers if u.hp<=0],False)
             if a.ability=="lost":wave2.victory(self,a,kills=dl,q=target)
             if b.ability=="lost":wave2.victory(self,b,kills=al,q=target)
             if not b.alive:continue
@@ -290,7 +298,7 @@ class Game:
             if self.record and (t%self.cfg["snapshot_every"]==0 or self.winner or t==self.cfg["max_turn"]):self.snapshots.append(self.frame())
             if self.winner:break
         self.check()
-        return {"model":"4.3-alpha","seed":self.seed,"settings":self.cfg,"roster":[c.profile for c in self.civs],
+        return {"model":"4.4-alpha","seed":self.seed,"settings":self.cfg,"roster":[c.profile for c in self.civs],
             "world":{"side":self.side,"city_states":self.citystates,"terrain":self.terrain},"winner":self.winner,"endturn":self.turn,
             "final":self.frame(),"snapshots":self.snapshots,"events":self.events,"ability_state":[c.state for c in self.civs],
             "matchups":[[a,b,n] for (a,b),n in sorted(self.matchups.items())]}

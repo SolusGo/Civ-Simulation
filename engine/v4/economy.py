@@ -2,31 +2,36 @@
 from .abilities import city_yields,on_build,on_growth,RESTRICT_FOUND
 from .fidelity import EXTRA_BUILDINGS,apply_percent
 from . import fidelity_wave2 as wave2
+from . import fidelity_wave3 as wave3
 BUILDINGS={"granary":25,"library":40,"workshop":55,"market":40,"walls":35,"barracks":40,"temple":35,"university":65}
 TECH_GATE={"granary":0,"library":0,"market":10,"walls":5,"barracks":5,"temple":12,"workshop":24,"university":40}
 BUILDINGS.update({"courthouse":60,"harbor":55,"museum":70,"amphitheater":45,"garden":45,"colosseum":45,"armory":65})
 TECH_GATE.update({"courthouse":25,"harbor":24,"museum":70,"amphitheater":20,"garden":25,"colosseum":20,"armory":35})
 BUILDINGS.update({"watermill":45,"caravansary":45,"publicschool":85})
 TECH_GATE.update({"watermill":10,"caravansary":20,"publicschool":70})
+BUILDINGS.update(wave3.BUILDINGS)
+TECH_GATE.update(wave3.GATES)
 def choose(c,q,game):
     priorities={
       "Science":["granary","library","workshop","university","walls","market","barracks","temple"],
       "Culture":["granary","temple","library","market","walls","workshop","university","barracks"],
       "Domination":["granary","barracks","walls","workshop","market","library","university","temple"],
       "Diplomacy":["granary","market","library","workshop","walls","temple","university","barracks"]}
-    if game.at_war(c.id) and len(c.army)<max(3,len(c.cities)*(3 if c.aim=="Domination" else 2)):return "army"
-    for b in EXTRA_BUILDINGS.get(c.ability,[])+wave2.EXTRA.get(c.ability,[]):
+    if game.at_war(c.id) and len(c.army)<max(3,len(c.cities)*(3 if c.aim=="Domination" else 2)):return wave3.unit_order(c,q)
+    for b in EXTRA_BUILDINGS.get(c.ability,[])+wave2.EXTRA.get(c.ability,[])+wave3.EXTRA.get(c.ability,[]):
         if b=="courthouse" and (q.founder==c.id or q.occupation):continue
         if b=="harbor" and q.terrain!="coast":continue
+        if b=="lighthouse" and q.terrain!="coast":continue
+        if b=="plateau" and (q!=c.capital() or any("plateau" in z.buildings for z in c.cities) or any("barracks" not in z.buildings for z in c.cities)):continue
         if b=="watermill":continue # river map unavailable: do not grant a free unrestricted Cistern
         if b not in q.buildings and c.research>=TECH_GATE[b]:return b
     for b in priorities[c.aim]:
         if b not in q.buildings and c.research>=TECH_GATE[b]:return b
     if c.aim=="Science" and c.research>=game.cfg["science_target"] and "workshop" in q.buildings and "university" in q.buildings and c.parts<game.cfg["science_parts"]: return "spaceship"
-    if c.aim=="Domination" and len(c.army)<min(48,4+3*len(c.cities)):return "army"
-    if c.ability not in RESTRICT_FOUND and len(c.cities)<7 and q.population>=4 and c.gold>=45 and not game.at_war(c.id) and game.turn>=70:
+    if c.aim=="Domination" and len(c.army)<min(48,4+3*len(c.cities)):return wave3.unit_order(c,q)
+    if c.ability not in RESTRICT_FOUND and not (c.ability=="viltrum" and wave3.quarantine(c)) and len(c.cities)<7 and q.population>=4 and c.gold>=45 and not game.at_war(c.id) and game.turn>=70:
         return "settler"
-    return "army" if len(c.army)<min(24,2+2*len(c.cities)) else "grow" if c.ability=="fleshborn" else "wealth"
+    return wave3.unit_order(c,q) if len(c.army)<min(24,2+2*len(c.cities)) else "grow" if c.ability=="fleshborn" else "wealth"
 
 def step(game,c,q):
     if q.occupation>0:q.occupation-=1
@@ -51,6 +56,7 @@ def step(game,c,q):
     y["culture"]=raw_culture+(y["culture"]-raw_culture)*.18
     apply_percent(game,c,q,y)
     wave2.percent(game,c,q,y)
+    wave3.percent(game,c,q,y)
     scale=(.65 if q.occupation else 1)*(.8 if q.happiness<0 and c.ability!="fleshborn" else 1)
     food=max(0,y["food"]-.28*p)*scale
     if c.ability=="fleshborn":
@@ -63,7 +69,7 @@ def step(game,c,q):
             else:q.food+=food
     else:
         q.food+=food;q.production+=y["production"]*scale
-    if q.food>=20+7*p and p<30:
+    if q.food>=20+7*p and p<30 and not (c.ability=="viltrum" and wave3.quarantine(c)):
         q.food-=20+7*p;q.population+=1;on_growth(game,c,q)
     c.gold+=y["gold"]*scale;c.faith+=y["faith"]*scale
     c.research+=y["science"]*scale*game.cfg.get("science_rate",1)*(1.12 if c.aim=="Science" else .83)/(1+game.cfg["city_tech_penalty"]*max(0,len(c.cities)-1))
@@ -71,20 +77,23 @@ def step(game,c,q):
     c.tourism+=y["culture"]*scale*game.cfg.get("culture_rate",1)*max(0,min(2,(c.research-25)/55))*(1.65 if c.aim=="Culture" else .55)
     order=q.queue
     cost=BUILDINGS.get(order,{"army":55,"settler":80,"spaceship":game.cfg.get("spaceship_cost",45),"wealth":25}.get(order,100))
-    cost=wave2.order_cost(c,q,order,cost)
+    cost=wave3.cost(c,order,wave2.order_cost(c,q,order,cost))
     if q.production>=cost:
         q.production-=cost;q.queue=""
         wave2.on_complete(game,c,q,order,cost,order in BUILDINGS)
         q.state["tracked_order"]="";q.state["queue_turns"]=0
         if order in BUILDINGS:
-            q.buildings.add(order);on_build(game,c,q,order,cost)
+            q.buildings.add(order);on_build(game,c,q,order,cost);wave3.on_build(game,c,q,order)
+        elif order in wave3.SPECIAL:
+            if len(c.army)<max(3,min(48,2+3*len(c.cities))):wave3.on_train(c,q,wave3.train(game,c,q,order))
         elif order=="army":
             if len(c.army)<max(3,min(48,2+3*len(c.cities))):
                 kind=game.rng.choices(["infantry","ranged","siege"],weights=[5,3,3 if c.aim=="Domination" else 1])[0]
                 u=game.add_unit(c,q,kind,15*c.trait("military"))
-                wave2.tag_unit(c,u)
+                wave2.tag_unit(c,u);wave3.on_train(c,q,u)
         elif order=="settler":
-            if not game.found(c,q):q.production+=cost*.5
+            if c.ability=="viltrum" and wave3.quarantine(c):q.production+=cost*.5
+            elif not game.found(c,q):q.production+=cost*.5
             elif c.ability=="fleshborn":q.population=max(1,q.population-1)
             elif c.ability=="roman":q.population=max(1,q.population-2)
         elif order=="spaceship":c.parts=min(game.cfg["science_parts"],c.parts+4)
