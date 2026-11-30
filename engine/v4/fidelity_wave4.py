@@ -92,11 +92,11 @@ def tick(game,c):
     if k=="firstnight":
         if c.capital():memory(c,"night",5,5)
         if len(c.cities)>=2:memory(c,"world",0,15)
-        prior=s.get("recall_era",0)
-        for era in range(prior+1,c.era+1):
+        prior=s.get("recall_era",0);current=c.era
+        for era in range(prior+1,current+1):
             n=sum(3*(era-born) for born in s.get("memories",{}).values() if born<era)
             grant(c,n*3,n*3)
-        s["recall_era"]=c.era
+        s["recall_era"]=current
     if k=="relentless":
         seen=s.setdefault("pop_milestones",[])
         for n in (12,24,36):
