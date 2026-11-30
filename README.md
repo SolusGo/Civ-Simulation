@@ -1,3 +1,7 @@
+## New: v4.6 — wave V, first-pass rollout complete
+
+[Complete 87-civ fidelity dashboard](docs/V46_FIDELITY.md): 87 partial source-derived UAs, zero proxy-only UAs. Native parity and full UU/UB coverage remain incomplete. Adds potions, Horse inventory, targeted Tourism, Phone Stash, Old Friends and exploration/resource proxies.
+
 ## New: v4.5 — ability contracts wave IV
 
 [Current fidelity dashboard](docs/V45_FIDELITY.md): 77 partial source-derived UAs, 10 proxy-only. Adds reconstruction, Beta, Joy, Ambition, Memories, sanctuary resources and political state. Native parity remains incomplete.
