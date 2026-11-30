@@ -206,9 +206,10 @@ def unit_factor(game,c,u,attack,target):
     # Formation lineage is tracked from production, not inferred from the current tier.
     if k=="triumph" and "unbroken" in u.promotions and attack:f*=1.10
     if k=="hollow" and "chorus_sentinel" in u.promotions and not attack and target.terrain=="hill":f*=1.20
-    if k=="saba" and "wadi_sentinel" in u.promotions and u.tier==0 and not attack and target.terrain=="desert":f*=1.15
+    if k=="saba" and "wadi_sentinel" in u.promotions and not attack and target.terrain=="desert":f*=1.15
     if k=="children" and not attack:
         f*=1+.15*int("keeper" in u.promotions)+.15*int(t<c.state.get("protection_until",0))
+    if k=="twelfth" and not attack and "pendulum" in u.promotions:f*=1.15
     if k=="bell" and not attack:f*=1+.05*c.state.get("toll",0)+.15*int("bellwarden" in u.promotions)
     if k=="kadamba" and not attack:f*=1.10
     if k=="colony" and not attack and target.state.get("nodes",0)>0:
@@ -216,7 +217,7 @@ def unit_factor(game,c,u,attack,target):
     return f
 
 def tag_unit(c,u):
-    if u.kind=="infantry":
+    if u.kind=="infantry" and c.era>=1:
         tags={"triumph":"unbroken","hollow":"chorus_sentinel","saba":"wadi_sentinel","children":"keeper","bell":"bellwarden","twelfth":"pendulum"}
         if c.ability in tags:u.promotions.add(tags[c.ability])
-    if c.ability=="colony" and u.kind=="ranged":u.promotions.add("swarm_host")
+    if c.ability=="colony" and u.kind=="ranged" and c.era>=1:u.promotions.add("swarm_host")
