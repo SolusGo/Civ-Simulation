@@ -27,9 +27,9 @@ def urgal_active(game,c,u):
 def jin_tick(game,c):
     s=c.state;t=game.turn
     cap=c.capital()
-    if not cap:return
+    if not cap:s["horses"]=0;return
     tier=sum(b in cap.buildings for b in ("pasture","dragonpavilion","wallbastion"))
-    if tier==0:return
+    if tier==0:s["horses"]=0;return
     # Each completed Landmark supplies one ordinary site; the Pasture adds one.
     sites=s.setdefault("grasslands",[])
     desired=tier+int("pasture" in cap.buildings)
