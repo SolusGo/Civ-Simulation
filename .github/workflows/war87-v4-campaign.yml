@@ -1,0 +1,48 @@
+name: War of 87 v4 campaign
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/war87-v4-campaign.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m engine.v4.simulation --seed 20261130087
+      - run: python replay/build_v4_replay.py
+      - name: Campaign summary
+        run: |
+          python - <<'PY'
+          import json, collections
+          r=json.load(open('output/v4/campaign.json'))
+          print('WINNER',json.dumps(r['winner'],ensure_ascii=False))
+          print('ENDTURN',r['endturn'])
+          print('WORLD',r['world']['side'],len(r['world']['city_states']))
+          s=r['final']['standings']
+          print('SURVIVING',sum(c['alive'] for c in s))
+          print('EVENT COUNTS',dict(collections.Counter(e['kind'] for e in r['events'])))
+          for c in sorted(s,key=lambda c:(-c['score'],c['id']))[:20]:print('RANK',json.dumps(c,ensure_ascii=False))
+          for field in ['capitals','science','tourism','votes','power']:
+              for c in sorted((c for c in s if c['alive']),key=lambda c:-c[field])[:5]:print('LEADER',field,c['name'],c[field])
+          for f in r['snapshots']:
+              if f['turn']%150==0 or f['turn']==r['endturn']:
+                  c=max(f['standings'],key=lambda c:c['score'])
+                  print('MILESTONE',f['turn'],sum(q['alive'] for q in f['standings']),len(f['wars']),c['name'],c['score'])
+          for c in s:
+              if c['name'] in ['The Boundless City','The Qu','The Fleshborn Chorus','The Arachnid Empire','The Scorpion Dominion','T1 — The ZOFGK Dynasty','The Sovereign Household of Trent','The Fourth Generation White Room','The Sol Intellect']:
+                  print('NOTABLE',json.dumps(c,ensure_ascii=False),json.dumps(r['ability_state'][c['id']],ensure_ascii=False))
+          for e in [e for e in r['events'] if e['kind'] in ('victory','elimination')][-30:]:
+              print('EVENT',e['turn'],e['text'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: war87-v4-20261130087
+          path: output/v4/
